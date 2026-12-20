@@ -954,6 +954,99 @@
     </div>
   </div>
 
+  <!-- LIVE CAMERA MODAL (WEBRTC VIEWFINDER & NATIVE CAMERA FALLBACK) -->
+  <div id="live-camera-modal" class="fixed inset-0 z-50 hidden bg-slate-950/95 flex items-center justify-center p-3 sm:p-5 no-print">
+    <div class="bg-white border-2 border-amber-500 max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col">
+      <!-- Header Modal Kamera -->
+      <div class="bg-[#0F294A] text-white px-4 py-2.5 flex items-center justify-between gap-2 border-b-2 border-amber-500">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="camera-target-badge" class="bg-amber-500 text-slate-950 font-mono font-extrabold text-xs px-2 py-0.5 shrink-0">A.1</span>
+          <div class="min-w-0">
+            <div class="text-xs sm:text-sm font-extrabold uppercase tracking-wide truncate">Ambil Foto Langsung dari Kamera</div>
+            <div id="camera-target-subtitle" class="text-[10px] text-amber-300 truncate">Dokumentasi Bukti Lapangan Hauling Road</div>
+          </div>
+        </div>
+        <button type="button" onclick="closeLiveCamera()" class="px-2.5 py-1 bg-rose-700 hover:bg-rose-600 text-white text-xs font-extrabold uppercase shrink-0">
+          <i class="fa-solid fa-xmark mr-1"></i> Tutup
+        </button>
+      </div>
+
+      <!-- Area Jendela Bidik Kamera (Video / Preview Hasil Jepret) -->
+      <div class="relative bg-slate-950 flex items-center justify-center min-h-[260px] sm:min-h-[340px] max-h-[62vh] overflow-hidden">
+        <video id="live-camera-video" autoplay playsinline muted class="w-full max-h-[62vh] object-contain bg-black"></video>
+        <img id="live-camera-preview" src="" alt="Hasil Jepretan" class="hidden w-full max-h-[62vh] object-contain bg-black" />
+        <canvas id="live-camera-canvas" class="hidden"></canvas>
+
+        <!-- Watermark Info Sudut Kiri Atas -->
+        <div class="absolute top-2.5 left-2.5 bg-slate-950/75 border border-amber-500/70 px-2.5 py-1 text-[10px] font-mono text-amber-300 pointer-events-none">
+          <span id="camera-live-clock">LIVE CAMERA</span>
+        </div>
+
+        <!-- Fallback jika izin WebRTC ditolak / tidak didukung -->
+        <div id="camera-fallback-box" class="hidden p-6 text-center text-white max-w-md space-y-3">
+          <div class="w-12 h-12 bg-amber-500 text-slate-950 flex items-center justify-center mx-auto text-xl">
+            <i class="fa-solid fa-camera"></i>
+          </div>
+          <div class="text-sm font-extrabold uppercase text-amber-400">Kamera Langsung Perangkat</div>
+          <p id="camera-fallback-msg" class="text-xs text-slate-300 leading-relaxed">
+            Gunakan tombol di bawah untuk membuka aplikasi kamera bawaan perangkat Anda secara langsung.
+          </p>
+          <button type="button" onclick="triggerNativeCameraCapture()"
+            class="px-4 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold uppercase tracking-wider inline-flex items-center gap-2">
+            <i class="fa-solid fa-camera-retro"></i> Buka Kamera Bawaan HP / Perangkat
+          </button>
+        </div>
+      </div>
+
+      <!-- Input Caption Cepat Sebelum Simpan -->
+      <div class="bg-slate-100 border-t border-slate-300 px-3.5 py-2">
+        <label for="camera-caption-input" class="block text-[10px] font-extrabold uppercase tracking-wider text-[#0F294A] mb-1">
+          Keterangan / Lokasi KM Foto (Opsional):
+        </label>
+        <input type="text" id="camera-caption-input" placeholder="Contoh: KM 04+200 Bundwall sisi tebing..."
+          class="w-full border border-slate-400 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-900 outline-none focus:border-[#0F294A]" />
+      </div>
+
+      <!-- Toolbar Kontrol Kamera -->
+      <div class="bg-[#0F294A] px-3.5 py-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="btn-switch-camera" onclick="switchLiveCameraFacing()"
+            class="px-3 py-2 bg-[#163A66] hover:bg-slate-700 border border-slate-400/50 text-white text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5">
+            <i class="fa-solid fa-camera-rotate text-amber-400"></i>
+            <span class="hidden sm:inline">Ganti Kamera</span>
+          </button>
+          <button type="button" onclick="triggerNativeCameraCapture()" title="Buka Kamera Native Perangkat"
+            class="px-3 py-2 bg-[#163A66] hover:bg-slate-700 border border-slate-400/50 text-amber-300 text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+            <span>Kamera HP</span>
+          </button>
+        </div>
+
+        <!-- Tombol Jepret vs Ulangi / Gunakan Foto -->
+        <div id="camera-controls-live" class="flex items-center gap-2">
+          <button type="button" id="btn-snap-photo" onclick="snapLiveCameraPhoto()"
+            class="px-4 py-2 bg-amber-500 hover:bg-amber-400 border border-amber-300 text-slate-950 text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 shadow">
+            <i class="fa-solid fa-camera"></i> Jepret Foto
+          </button>
+        </div>
+
+        <div id="camera-controls-review" class="hidden flex items-center gap-2">
+          <button type="button" onclick="retakeLiveCameraPhoto()"
+            class="px-3 py-2 bg-slate-600 hover:bg-slate-500 text-white text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5">
+            <i class="fa-solid fa-rotate-left"></i> Ulangi
+          </button>
+          <button type="button" onclick="saveLiveCameraPhoto()"
+            class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 border border-emerald-400 text-white text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 shadow">
+            <i class="fa-solid fa-check"></i> Sisipkan Foto
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIDDEN NATIVE CAMERA INPUT (FALLBACK / DIRECT DEVICE CAMERA CAPTURE) -->
+  <input type="file" id="native-camera-file-input" accept="image/*" capture="environment" class="hidden" onchange="handleNativeCameraFileSelected(event)" />
+
   <!-- STICKY TOP SCREEN HEADER (COPIED EXACTLY FROM REFERENCE) -->
   <header class="screen-header sticky top-0 z-40 bg-[#0F294A] text-white border-b-4 border-amber-500 shadow-lg no-print">
     <!-- Top Corporate Status Bar -->
@@ -2024,10 +2117,16 @@
                 <span class="text-xs font-extrabold uppercase tracking-wider text-[#0F294A]">
                   <i class="fa-solid fa-camera text-amber-600 mr-1"></i> Dokumentasi Foto Bukti (${area.code})
                 </span>
-                <label class="no-print inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-slate-100 border-2 border-[#0F294A] text-[#0F294A] text-xs font-extrabold uppercase cursor-pointer">
-                  <i class="fa-solid fa-upload"></i> Unggah Foto
-                  <input type="file" accept="image/*" multiple class="hidden" onchange="handlePhotoUpload(event, '${area.id}')" />
-                </label>
+                <div class="no-print flex flex-wrap items-center gap-1.5">
+                  <button type="button" onclick="openLiveCamera('section', '${area.id}', '${area.id}')"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-500 hover:bg-amber-400 border-2 border-[#0F294A] text-slate-950 text-xs font-extrabold uppercase cursor-pointer">
+                    <i class="fa-solid fa-camera"></i> Kamera
+                  </button>
+                  <label class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-slate-100 border-2 border-[#0F294A] text-[#0F294A] text-xs font-extrabold uppercase cursor-pointer">
+                    <i class="fa-solid fa-images"></i> Galeri
+                    <input type="file" accept="image/*" multiple class="hidden" onchange="handlePhotoUpload(event, '${area.id}')" />
+                  </label>
+                </div>
               </div>
               <div id="photos-${area.id}" class="photo-grid-print grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
             </div>
@@ -2049,7 +2148,7 @@
       else if (resp.status === 'NOK') rowBg = 'bg-rose-50/60';
       else if (resp.status === 'NA') rowBg = 'bg-slate-50';
 
-      const photoBtnStyle = photoCount > 0
+      const galleryBtnStyle = photoCount > 0
         ? 'bg-[#0F294A] border-[#0F294A] text-amber-300 font-extrabold'
         : 'bg-white border-slate-300 text-[#0F294A] hover:bg-slate-100 font-bold';
 
@@ -2111,21 +2210,30 @@
               <span class="item-code-badge bg-[#0F294A] text-white text-[11px] font-extrabold font-mono w-10 h-6 flex items-center justify-center shrink-0 mt-0.5">
                 ${item.code}
               </span>
-              <div class="item-text text-xs sm:text-sm font-medium text-slate-900 leading-snug">
-                ${escapeHTML(item.text)}${criticalTag}
-                ${isCustom ? `<button type="button" onclick="removeCustomItem('${sectionId}', '${item.code}')" class="no-print ml-2 text-[10px] font-bold text-rose-600 hover:underline">[Hapus]</button>` : ''}
+              <div class="min-w-0 flex-1">
+                <p class="item-text text-xs sm:text-sm font-medium text-slate-900 leading-snug">
+                  ${escapeHTML(item.text)}${criticalTag}
+                  ${isCustom ? `<button type="button" onclick="removeCustomItem('${sectionId}', '${item.code}')" class="no-print ml-2 text-[10px] font-bold text-rose-600 hover:underline">[Hapus]</button>` : ''}
+                </p>
               </div>
             </div>
 
-            <!-- Status Buttons (OK / NOK / N/A) + Per-Item Photo Button -->
+            <!-- Status Buttons (OK / NOK / N/A) + Direct Camera & Gallery Photo Buttons -->
             <div class="status-group flex flex-wrap items-center gap-1.5 shrink-0 self-end sm:self-center">
               ${buildStatusButtonHTML(sectionId, item.code, 'OK', 'OK', resp.status === 'OK', 'emerald')}
               ${buildStatusButtonHTML(sectionId, item.code, 'NOK', 'NOK', resp.status === 'NOK', 'rose')}
               ${buildStatusButtonHTML(sectionId, item.code, 'NA', 'N/A', resp.status === 'NA', 'slate')}
-              <label title="Sisipkan foto bukti khusus untuk poin ${item.code}"
-                class="no-print inline-flex items-center gap-1 px-2.5 py-1.5 border-2 text-xs uppercase tracking-wider cursor-pointer transition ${photoBtnStyle}">
+              <button type="button"
+                onclick="openLiveCamera('item', '${sectionId}', '${item.code}')"
+                title="Ambil foto langsung dari kamera untuk poin ${item.code}"
+                class="no-print inline-flex items-center gap-1 px-2.5 py-1.5 bg-amber-500 hover:bg-amber-400 border-2 border-[#0F294A] text-slate-950 text-xs font-extrabold uppercase tracking-wider cursor-pointer transition">
                 <i class="fa-solid fa-camera text-[11px]"></i>
-                <span>${photoCount > 0 ? `Foto (${photoCount})` : '+ Foto'}</span>
+                <span>Kamera</span>
+              </button>
+              <label title="Pilih foto dari galeri untuk poin ${item.code}"
+                class="no-print inline-flex items-center gap-1 px-2.5 py-1.5 border-2 text-xs uppercase tracking-wider cursor-pointer transition ${galleryBtnStyle}">
+                <i class="fa-solid fa-images text-[11px]"></i>
+                <span>${photoCount > 0 ? `Galeri (${photoCount})` : 'Galeri'}</span>
                 <input type="file" accept="image/*" multiple class="hidden" onchange="handleItemPhotoUpload(event, '${sectionId}', '${item.code}')" />
               </label>
             </div>
@@ -2445,8 +2553,292 @@
     }
 
     /* ============================================================================
-       9. PHOTO UPLOAD & COMPRESSION (PER-ITEM & PER-SECTION, UTUH TANPA TERPOTONG)
+       9. PHOTO UPLOAD, LIVE CAMERA CAPTURE & COMPRESSION (UTUH TANPA TERPOTONG)
     ============================================================================ */
+    const liveCameraState = {
+      stream: null,
+      facingMode: 'environment',
+      targetType: 'item', // 'item' | 'section'
+      sectionId: 'sec-a',
+      targetCode: 'A.1',
+      capturedDataUrl: '',
+      clockTimer: null
+    };
+
+    function formatCaptureTimeTag() {
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, '0');
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const yyyy = now.getFullYear();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const min = String(now.getMinutes()).padStart(2, '0');
+      return `${dd}/${mm}/${yyyy} ${hh}:${min}`;
+    }
+
+    function stampAndCompressCanvas(sourceCanvas, maxWidth, quality, stampLabel) {
+      let w = sourceCanvas.width;
+      let h = sourceCanvas.height;
+      if (w > maxWidth) {
+        h = Math.round((h * maxWidth) / w);
+        w = maxWidth;
+      }
+
+      const outCanvas = document.createElement('canvas');
+      outCanvas.width = w;
+      outCanvas.height = h;
+      const ctx = outCanvas.getContext('2d');
+      ctx.drawImage(sourceCanvas, 0, 0, w, h);
+
+      // Subtle corporate timestamp & doc code strip at bottom-left
+      const fontSize = Math.max(11, Math.round(w * 0.02));
+      ctx.font = `bold ${fontSize}px Inter, Arial, sans-serif`;
+      const padX = Math.round(fontSize * 0.6);
+      const padY = Math.round(fontSize * 0.45);
+      const textWidth = ctx.measureText(stampLabel).width;
+      const boxH = fontSize + padY * 2;
+
+      ctx.fillStyle = 'rgba(15, 41, 74, 0.78)';
+      ctx.fillRect(0, h - boxH, Math.min(w, textWidth + padX * 2), boxH);
+      ctx.fillStyle = '#FBBF24';
+      ctx.fillText(stampLabel, padX, h - padY - Math.round(fontSize * 0.12));
+
+      return outCanvas.toDataURL('image/jpeg', quality);
+    }
+
+    function appendPhotoToTarget(targetType, sectionId, targetCode, dataUrl, customCaption) {
+      const timeTag = formatCaptureTimeTag();
+      if (targetType === 'item') {
+        if (!appState.itemPhotos) appState.itemPhotos = {};
+        if (!appState.itemPhotos[targetCode]) appState.itemPhotos[targetCode] = [];
+        const seqNum = appState.itemPhotos[targetCode].length + 1;
+        const caption = (customCaption && customCaption.trim())
+          ? `${customCaption.trim()} (${timeTag})`
+          : `Bukti ${targetCode} #${seqNum} (${timeTag})`;
+
+        appState.itemPhotos[targetCode].push({
+          id: Date.now() + Math.random().toString(36).slice(2, 6),
+          dataUrl,
+          caption
+        });
+        renderChecklistSections();
+        saveDraftAuto();
+        showToast(`Foto kamera disisipkan ke poin ${targetCode}.`, 'success');
+      } else {
+        if (!appState.photos[sectionId]) appState.photos[sectionId] = [];
+        const seqNum = appState.photos[sectionId].length + 1;
+        const catLabel = sectionId.replace('sec-', 'Kategori ').toUpperCase();
+        const caption = (customCaption && customCaption.trim())
+          ? `${customCaption.trim()} (${timeTag})`
+          : `Dokumentasi ${catLabel} #${seqNum} (${timeTag})`;
+
+        appState.photos[sectionId].push({
+          id: Date.now() + Math.random().toString(36).slice(2, 6),
+          dataUrl,
+          caption
+        });
+        renderPhotosForSection(sectionId);
+        saveDraftAuto();
+        showToast(`Foto kamera disisipkan ke ${catLabel}.`, 'success');
+      }
+    }
+
+    async function openLiveCamera(targetType, sectionId, targetCode) {
+      liveCameraState.targetType = targetType;
+      liveCameraState.sectionId = sectionId;
+      liveCameraState.targetCode = targetCode;
+      liveCameraState.capturedDataUrl = '';
+
+      const badgeText = targetType === 'item'
+        ? targetCode
+        : sectionId.replace('sec-', 'KATEGORI ').toUpperCase();
+
+      const catObj = HAULING_CATEGORIES.find(c => c.id === sectionId);
+      let subText = catObj ? catObj.title : 'Dokumentasi Hauling Road';
+      if (targetType === 'item' && catObj) {
+        const allItems = [...catObj.items, ...(appState.customItems[sectionId] || [])];
+        const foundItem = allItems.find(i => i.code === targetCode);
+        if (foundItem) subText = foundItem.text;
+      }
+
+      document.getElementById('camera-target-badge').textContent = badgeText;
+      document.getElementById('camera-target-subtitle').textContent = subText;
+      document.getElementById('camera-caption-input').value = '';
+
+      const modal = document.getElementById('live-camera-modal');
+      modal.classList.remove('hidden');
+
+      if (liveCameraState.clockTimer) clearInterval(liveCameraState.clockTimer);
+      const updateClock = () => {
+        const el = document.getElementById('camera-live-clock');
+        if (el) el.textContent = `${badgeText} | ${formatCaptureTimeTag()}`;
+      };
+      updateClock();
+      liveCameraState.clockTimer = setInterval(updateClock, 1000);
+
+      await startLiveCameraStream();
+    }
+
+    async function startLiveCameraStream() {
+      stopLiveCameraStream();
+
+      const videoEl = document.getElementById('live-camera-video');
+      const previewEl = document.getElementById('live-camera-preview');
+      const fallbackBox = document.getElementById('camera-fallback-box');
+      const liveControls = document.getElementById('camera-controls-live');
+      const reviewControls = document.getElementById('camera-controls-review');
+
+      previewEl.classList.add('hidden');
+      fallbackBox.classList.add('hidden');
+      videoEl.classList.remove('hidden');
+      liveControls.classList.remove('hidden');
+      reviewControls.classList.add('hidden');
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showCameraFallbackUI('Browser/WebView tidak mendukung streaming kamera langsung. Klik tombol di bawah untuk membuka kamera bawaan perangkat.');
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: {
+            facingMode: { ideal: liveCameraState.facingMode },
+            width: { ideal: 1280 },
+            height: { ideal: 720 }
+          },
+          audio: false
+        });
+        liveCameraState.stream = stream;
+        videoEl.srcObject = stream;
+        await videoEl.play();
+      } catch (err) {
+        console.warn('WebRTC camera unavailable, showing native camera trigger:', err);
+        showCameraFallbackUI('Akses streaming kamera tidak tersedia atau izin ditolak. Klik tombol di bawah untuk mengambil foto via kamera bawaan perangkat.');
+      }
+    }
+
+    function showCameraFallbackUI(msg) {
+      const videoEl = document.getElementById('live-camera-video');
+      const fallbackBox = document.getElementById('camera-fallback-box');
+      const fallbackMsg = document.getElementById('camera-fallback-msg');
+      const liveControls = document.getElementById('camera-controls-live');
+
+      videoEl.classList.add('hidden');
+      liveControls.classList.add('hidden');
+      fallbackMsg.textContent = msg;
+      fallbackBox.classList.remove('hidden');
+    }
+
+    function stopLiveCameraStream() {
+      if (liveCameraState.stream) {
+        liveCameraState.stream.getTracks().forEach(track => track.stop());
+        liveCameraState.stream = null;
+      }
+      const videoEl = document.getElementById('live-camera-video');
+      if (videoEl) videoEl.srcObject = null;
+    }
+
+    async function switchLiveCameraFacing() {
+      liveCameraState.facingMode = (liveCameraState.facingMode === 'environment') ? 'user' : 'environment';
+      await startLiveCameraStream();
+    }
+
+    function snapLiveCameraPhoto() {
+      const videoEl = document.getElementById('live-camera-video');
+      const canvasEl = document.getElementById('live-camera-canvas');
+      const previewEl = document.getElementById('live-camera-preview');
+
+      if (!videoEl.videoWidth || !videoEl.videoHeight) {
+        triggerNativeCameraCapture();
+        return;
+      }
+
+      canvasEl.width = videoEl.videoWidth;
+      canvasEl.height = videoEl.videoHeight;
+      const ctx = canvasEl.getContext('2d');
+      ctx.drawImage(videoEl, 0, 0, canvasEl.width, canvasEl.height);
+
+      const docNo = document.getElementById('meta-docno')?.value || 'SPT-HRD';
+      const badgeCode = liveCameraState.targetType === 'item'
+        ? liveCameraState.targetCode
+        : liveCameraState.sectionId.replace('sec-', 'KAT-').toUpperCase();
+      const stampLabel = `${docNo} | ${badgeCode} | ${formatCaptureTimeTag()}`;
+
+      const maxW = liveCameraState.targetType === 'item' ? 760 : 850;
+      liveCameraState.capturedDataUrl = stampAndCompressCanvas(canvasEl, maxW, 0.76, stampLabel);
+
+      previewEl.src = liveCameraState.capturedDataUrl;
+      videoEl.classList.add('hidden');
+      previewEl.classList.remove('hidden');
+      document.getElementById('camera-controls-live').classList.add('hidden');
+      document.getElementById('camera-controls-review').classList.remove('hidden');
+    }
+
+    function retakeLiveCameraPhoto() {
+      liveCameraState.capturedDataUrl = '';
+      const videoEl = document.getElementById('live-camera-video');
+      const previewEl = document.getElementById('live-camera-preview');
+      previewEl.classList.add('hidden');
+      videoEl.classList.remove('hidden');
+      document.getElementById('camera-controls-review').classList.add('hidden');
+      document.getElementById('camera-controls-live').classList.remove('hidden');
+    }
+
+    function saveLiveCameraPhoto() {
+      if (!liveCameraState.capturedDataUrl) return;
+      const captionInput = document.getElementById('camera-caption-input').value;
+      appendPhotoToTarget(
+        liveCameraState.targetType,
+        liveCameraState.sectionId,
+        liveCameraState.targetCode,
+        liveCameraState.capturedDataUrl,
+        captionInput
+      );
+      closeLiveCamera();
+    }
+
+    function closeLiveCamera() {
+      stopLiveCameraStream();
+      if (liveCameraState.clockTimer) {
+        clearInterval(liveCameraState.clockTimer);
+        liveCameraState.clockTimer = null;
+      }
+      liveCameraState.capturedDataUrl = '';
+      document.getElementById('live-camera-modal').classList.add('hidden');
+    }
+
+    function triggerNativeCameraCapture() {
+      const nativeInput = document.getElementById('native-camera-file-input');
+      if (nativeInput) {
+        nativeInput.value = '';
+        nativeInput.click();
+      }
+    }
+
+    function handleNativeCameraFileSelected(event) {
+      const file = (event.target.files || [])[0];
+      if (!file) return;
+
+      const captionInput = document.getElementById('camera-caption-input')?.value || '';
+      const maxW = liveCameraState.targetType === 'item' ? 760 : 850;
+      const docNo = document.getElementById('meta-docno')?.value || 'SPT-HRD';
+      const badgeCode = liveCameraState.targetType === 'item'
+        ? liveCameraState.targetCode
+        : liveCameraState.sectionId.replace('sec-', 'KAT-').toUpperCase();
+      const stampLabel = `${docNo} | ${badgeCode} | ${formatCaptureTimeTag()}`;
+
+      compressImage(file, maxW, 0.76, (dataUrl) => {
+        appendPhotoToTarget(
+          liveCameraState.targetType,
+          liveCameraState.sectionId,
+          liveCameraState.targetCode,
+          dataUrl,
+          captionInput
+        );
+        closeLiveCamera();
+      }, stampLabel);
+      event.target.value = '';
+    }
+
     function handleItemPhotoUpload(event, sectionId, itemCode) {
       const files = Array.from(event.target.files || []);
       if (!files.length) return;
@@ -2541,9 +2933,10 @@
         });
       });
       event.target.value = '';
+      showToast(`${files.length} foto ditambahkan ke dokumentasi kategori.`, 'success');
     }
 
-    function compressImage(file, maxWidth, quality, callback) {
+    function compressImage(file, maxWidth, quality, callback, stampLabel = '') {
       const reader = new FileReader();
       reader.onload = (e) => {
         const img = new Image();
@@ -2562,7 +2955,12 @@
           canvas.height = h;
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, w, h);
-          callback(canvas.toDataURL('image/jpeg', quality));
+
+          if (stampLabel) {
+            callback(stampAndCompressCanvas(canvas, maxWidth, quality, stampLabel));
+          } else {
+            callback(canvas.toDataURL('image/jpeg', quality));
+          }
         };
         img.src = e.target.result;
       };
