@@ -1063,7 +1063,7 @@
         <div class="flex items-center gap-3 shrink-0">
           <div class="hidden md:flex items-center gap-1.5 bg-white/5 border border-white/15 px-2.5 py-0.5">
             <span class="text-slate-400 uppercase text-[10px] font-bold">No. Dok:</span>
-            <strong id="header-docno-preview" class="font-mono text-amber-300 text-[11px]">SPT-HRD-20261220-001</strong>
+            <strong id="header-docno-preview" class="font-mono text-amber-300 text-[11px]">SPT-HSE-20261220-001</strong>
           </div>
           <span id="save-status-badge" class="inline-flex items-center gap-1.5 text-emerald-300 font-semibold">
             <span class="w-2 h-2 bg-emerald-400 inline-block"></span>
@@ -1191,7 +1191,7 @@
         <div class="col-span-4 flex flex-col justify-center text-[6.8pt] leading-snug text-slate-700 divide-y divide-slate-300">
           <div class="px-2 py-0.5 flex justify-between gap-1">
             <span class="font-bold text-slate-900">No. Dokumen:</span>
-            <span id="print-docno" class="font-mono font-extrabold text-[#0F294A]">SPT-HRD-20261220-001</span>
+            <span id="print-docno" class="font-mono font-extrabold text-[#0F294A]">SPT-HSE-20261220-001</span>
           </div>
           <div class="px-2 py-0.5 flex justify-between gap-1">
             <span class="font-bold text-slate-900">Departemen:</span>
@@ -1290,7 +1290,7 @@
             <span id="doc-initial-badge" class="bg-[#0F294A] text-amber-400 px-3 flex items-center text-xs font-extrabold font-mono border-2 border-[#0F294A]">
               SPT
             </span>
-            <input type="text" id="meta-docno" value="" placeholder="SPT-HRD-YYYYMMDD-001"
+            <input type="text" id="meta-docno" value="" placeholder="SPT-HSE-YYYYMMDD-001"
               class="meta-field flex-1 border-2 border-l-0 border-slate-400 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-mono font-bold text-[#0F294A] focus:border-[#0F294A] focus:bg-white outline-none" />
           </div>
         </div>
@@ -1923,7 +1923,7 @@
         const parts = currentVal.split('-');
         if (parts.length >= 4 && ['SPT', 'LPT', 'SKU'].includes(parts[0].toUpperCase())) {
           parts[0] = cfg.initial;
-          parts[1] = 'HRD';
+          parts[1] = 'HSE';
           parts[2] = dateStr;
           docInput.value = parts.join('-');
         } else {
@@ -1939,7 +1939,7 @@
       const dateStr = (document.getElementById('meta-date').value || '').replace(/-/g, '') || getTodayCompact();
       const existingSeq = ((document.getElementById('meta-docno').value || '').split('-')[3]) || '';
       const seq = /^\d{3}$/.test(existingSeq) ? existingSeq : '001';
-      const newDocNo = `${cfg.initial}-HRD-${dateStr}-${seq}`;
+      const newDocNo = `${cfg.initial}-HSE-${dateStr}-${seq}`;
       document.getElementById('meta-docno').value = newDocNo;
       appState.docNo = newDocNo;
       syncDocNoPreview();
@@ -1954,7 +1954,7 @@
       const parts = raw.split('-');
       const lastPart = parts[parts.length - 1] || '';
       const seq = /^\d{3}$/.test(lastPart) ? lastPart : '001';
-      const formattedDocNo = `${cfg.initial}-HRD-${dateStr}-${seq}`;
+      const formattedDocNo = `${cfg.initial}-HSE-${dateStr}-${seq}`;
 
       docInput.value = formattedDocNo;
       appState.docNo = formattedDocNo;
@@ -1969,7 +1969,7 @@
       const parts = (docInput.value || '').split('-');
       if (dateStr.length === 8 && parts.length === 4) {
         parts[0] = cfg.initial;
-        parts[1] = 'HRD';
+        parts[1] = 'HSE';
         parts[2] = dateStr;
         docInput.value = parts.join('-');
         appState.docNo = docInput.value;
@@ -2757,7 +2757,7 @@
       const ctx = canvasEl.getContext('2d');
       ctx.drawImage(videoEl, 0, 0, canvasEl.width, canvasEl.height);
 
-      const docNo = document.getElementById('meta-docno')?.value || 'SPT-HRD';
+      const docNo = document.getElementById('meta-docno')?.value || 'SPT-HSE';
       const badgeCode = liveCameraState.targetType === 'item'
         ? liveCameraState.targetCode
         : liveCameraState.sectionId.replace('sec-', 'KAT-').toUpperCase();
@@ -2820,7 +2820,7 @@
 
       const captionInput = document.getElementById('camera-caption-input')?.value || '';
       const maxW = liveCameraState.targetType === 'item' ? 760 : 850;
-      const docNo = document.getElementById('meta-docno')?.value || 'SPT-HRD';
+      const docNo = document.getElementById('meta-docno')?.value || 'SPT-HSE';
       const badgeCode = liveCameraState.targetType === 'item'
         ? liveCameraState.targetCode
         : liveCameraState.sectionId.replace('sec-', 'KAT-').toUpperCase();
