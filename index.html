@@ -1,0 +1,3264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FORM INSPEKSI HARIAN HAULING ROAD - SPT Group</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- html2pdf.js for Direct PDF Export in Android APK / WebView -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              800: '#163A66',
+              900: '#0F294A',
+              950: '#091A30',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Sharp-edged corporate aesthetic (0px border-radius everywhere) */
+    *, *::before, *::after {
+      border-radius: 0px !important;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: 'Inter', sans-serif;
+      background-color: #F1F5F9;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #E2E8F0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94A3B8;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748B;
+    }
+
+    /* Signature canvas styling */
+    canvas.sig-pad {
+      touch-action: none;
+      cursor: crosshair;
+      background-color: #FFFFFF;
+    }
+
+    /* Transparent background utility for company logos */
+    img.logo-transparent {
+      background-color: transparent !important;
+    }
+
+    .print-only,
+    .pdf-caption-text {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       DIRECT PDF RENDERING MODE (USED BY APK / WEBVIEW PDF GENERATOR)
+    ========================================================================== */
+    body.pdf-export-mode {
+      background: #FFFFFF !important;
+      width: 748px !important;
+      min-width: 748px !important;
+      max-width: 748px !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: visible !important;
+      font-size: 8pt !important;
+      line-height: 1.18 !important;
+    }
+
+    body.pdf-export-mode .no-print,
+    body.pdf-export-mode header.screen-header {
+      display: none !important;
+    }
+
+    body.pdf-export-mode .print-only {
+      display: block !important;
+    }
+
+    body.pdf-export-mode main {
+      max-width: 748px !important;
+      width: 748px !important;
+      margin: 0 !important;
+      padding: 3px 5px !important;
+      box-sizing: border-box !important;
+    }
+
+    body.pdf-export-mode main > * + *,
+    body.pdf-export-mode #checklist-sections-wrapper > * + * {
+      margin-top: 3px !important;
+    }
+
+    body.pdf-export-mode #print-letterhead {
+      margin-bottom: 2px !important;
+      padding: 1.5px 3px !important;
+      border-bottom-width: 1.5px !important;
+    }
+
+    body.pdf-export-mode #print-letterhead img {
+      height: 22px !important;
+    }
+
+    body.pdf-export-mode #print-kpi-bar {
+      display: block !important;
+      margin-bottom: 2px !important;
+      padding: 2px 4px !important;
+      border-width: 1.2px !important;
+    }
+
+    body.pdf-export-mode #print-kpi-grid {
+      display: grid !important;
+      grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+      gap: 2px !important;
+    }
+
+    body.pdf-export-mode #print-kpi-grid > div {
+      padding: 1px 4px !important;
+      border-width: 1px !important;
+    }
+
+    body.pdf-export-mode #print-kpi-grid > div > div:first-child {
+      font-size: 5.2pt !important;
+      line-height: 1.05 !important;
+    }
+
+    body.pdf-export-mode #print-kpi-grid > div > div:last-child {
+      font-size: 7.4pt !important;
+      line-height: 1.1 !important;
+      margin-top: 0 !important;
+    }
+
+    body.pdf-export-mode #print-kpi-grid .col-span-2 {
+      grid-column: span 2 / span 2 !important;
+    }
+
+    body.pdf-export-mode #sec-identity {
+      margin-bottom: 3px !important;
+      padding: 2.5px 5px !important;
+    }
+
+    body.pdf-export-mode #sec-identity > div:first-child {
+      padding: 1.5px 0 2px 0 !important;
+      margin-bottom: 2px !important;
+    }
+
+    body.pdf-export-mode #sec-identity .meta-grid-print {
+      grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+      gap: 1.5px 5px !important;
+      padding-top: 1px !important;
+    }
+
+    body.pdf-export-mode #sec-identity .meta-grid-print > .md\:col-span-6 {
+      grid-column: span 6 / span 6 !important;
+    }
+
+    body.pdf-export-mode #sec-identity .meta-grid-print > .md\:col-span-4 {
+      grid-column: span 4 / span 4 !important;
+    }
+
+    body.pdf-export-mode #sec-identity .meta-grid-print > .md\:col-span-3 {
+      grid-column: span 3 / span 3 !important;
+    }
+
+    body.pdf-export-mode .panel-section {
+      border: 1.2px solid #0F294A !important;
+      background-color: #FFFFFF !important;
+      margin-bottom: 3px !important;
+      padding: 3px 5px !important;
+    }
+
+    body.pdf-export-mode .panel-section.p-0-print {
+      padding: 0 !important;
+    }
+
+    body.pdf-export-mode .panel-section > div:first-child {
+      padding: 3px 6px !important;
+      margin-bottom: 0 !important;
+    }
+
+    body.pdf-export-mode .panel-section h2 {
+      font-size: 8pt !important;
+    }
+
+    body.pdf-export-mode .panel-section h3 {
+      font-size: 7.2pt !important;
+      margin-bottom: 2px !important;
+      padding-bottom: 1px !important;
+    }
+
+    body.pdf-export-mode .panel-section p {
+      font-size: 6.4pt !important;
+    }
+
+    body.pdf-export-mode .meta-grid-print label {
+      font-size: 5.8pt !important;
+      margin-bottom: 0 !important;
+    }
+
+    body.pdf-export-mode select,
+    body.pdf-export-mode input[type="date"],
+    body.pdf-export-mode input[type="time"] {
+      -webkit-appearance: none !important;
+      appearance: none !important;
+      background-image: none !important;
+    }
+
+    /* Compact 2-Column Checklist Grid in PDF Export Mode */
+    body.pdf-export-mode .checklist-items-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 3px !important;
+      padding: 4px !important;
+      background-color: #F8FAFC !important;
+    }
+
+    body.pdf-export-mode .checklist-items-grid > :not([hidden]) ~ :not([hidden]) {
+      border-top-width: 1px !important;
+    }
+
+    body.pdf-export-mode .checklist-row {
+      border: 1px solid #CBD5E1 !important;
+      padding: 3px 5px !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+    }
+
+    body.pdf-export-mode .checklist-row .row-main {
+      display: flex !important;
+      align-items: flex-start !important;
+      justify-content: space-between !important;
+      gap: 4px !important;
+    }
+
+    body.pdf-export-mode .checklist-row .item-code-badge {
+      width: 22px !important;
+      height: 14px !important;
+      font-size: 6.2pt !important;
+      margin-top: 0 !important;
+    }
+
+    body.pdf-export-mode .checklist-row .item-text {
+      font-size: 6.9pt !important;
+      line-height: 1.15 !important;
+    }
+
+    body.pdf-export-mode .checklist-row .status-group {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      gap: 2px !important;
+      align-self: flex-start !important;
+    }
+
+    body.pdf-export-mode .checklist-row .status-pill {
+      padding: 1px 3.5px !important;
+      font-size: 5.8pt !important;
+      border-width: 1px !important;
+    }
+
+    body.pdf-export-mode .checklist-row .row-notes {
+      margin-top: 2px !important;
+      padding-left: 26px !important;
+      display: grid !important;
+      grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+      gap: 3px !important;
+    }
+
+    body.pdf-export-mode .checklist-row .row-notes > .sm\:col-span-8 {
+      grid-column: span 8 / span 8 !important;
+    }
+
+    body.pdf-export-mode .checklist-row .row-notes > .sm\:col-span-4 {
+      grid-column: span 4 / span 4 !important;
+    }
+
+    body.pdf-export-mode input.print-hide-empty:placeholder-shown,
+    body.pdf-export-mode textarea.print-hide-empty:placeholder-shown {
+      display: none !important;
+    }
+
+    body.pdf-export-mode .row-notes:not(:has(input:not(:placeholder-shown))),
+    body.pdf-export-mode .print-notes-block:not(:has(textarea:not(:placeholder-shown), input[type="checkbox"]:checked)) {
+      display: none !important;
+    }
+
+    /* Compact 2-Column Summary & NOK Grid in PDF Export Mode */
+    body.pdf-export-mode .summary-2col-print {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 5px !important;
+      align-items: stretch !important;
+      margin-bottom: 4px !important;
+    }
+
+    body.pdf-export-mode .summary-2col-print > div {
+      margin-bottom: 0 !important;
+    }
+
+    body.pdf-export-mode .summary-2col-print:has(> .print-notes-block:not(:has(textarea:not(:placeholder-shown), input[type="checkbox"]:checked))) {
+      grid-template-columns: 1fr !important;
+    }
+
+    body.pdf-export-mode #nok-summary-list:has(> li:nth-child(2)) {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 3px !important;
+    }
+
+    body.pdf-export-mode #nok-summary-list:has(> li:nth-child(2)) > li {
+      margin-top: 0 !important;
+      font-size: 6.6pt !important;
+      line-height: 1.15 !important;
+    }
+
+    /* Photo Grids & Uncropped Framing in PDF Export Mode */
+    body.pdf-export-mode .photo-block-print:not(:has(img)) {
+      display: none !important;
+    }
+
+    body.pdf-export-mode .photo-grid-print {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 4px !important;
+      align-items: start !important;
+    }
+
+    body.pdf-export-mode .photo-card-print {
+      display: flex !important;
+      flex-direction: column !important;
+      border: 1px solid #94A3B8 !important;
+      background: #FFFFFF !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+    }
+
+    body.pdf-export-mode .photo-frame-print {
+      background-color: #F8FAFC !important;
+      border-bottom: 1px solid #CBD5E1 !important;
+      padding: 2px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+
+    body.pdf-export-mode .photo-grid-print img {
+      height: auto !important;
+      max-height: 105px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      object-fit: contain !important;
+      display: block !important;
+      margin: 0 auto !important;
+    }
+
+    body.pdf-export-mode .item-photo-grid img {
+      height: auto !important;
+      max-height: 95px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      object-fit: contain !important;
+      display: block !important;
+      margin: 0 auto !important;
+    }
+
+    body.pdf-export-mode .photo-caption-area {
+      padding: 2px 4px !important;
+      background: #FFFFFF !important;
+    }
+
+    body.pdf-export-mode .photo-caption-input {
+      display: none !important;
+    }
+
+    body.pdf-export-mode .pdf-caption-text {
+      display: block !important;
+      font-size: 6.4pt !important;
+      line-height: 1.2 !important;
+      color: #0F172A !important;
+      word-break: break-word !important;
+      overflow-wrap: break-word !important;
+      white-space: pre-wrap !important;
+    }
+
+    body.pdf-export-mode .item-photo-wrapper:not(:has(img)) {
+      display: none !important;
+    }
+
+    body.pdf-export-mode .item-photo-grid {
+      padding-left: 26px !important;
+      margin-top: 3px !important;
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 4px !important;
+      align-items: start !important;
+    }
+
+    body.pdf-export-mode .signature-grid-print {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 5px !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+    }
+
+    body.pdf-export-mode .signature-box {
+      padding: 3px 5px !important;
+      border-width: 1px !important;
+    }
+
+    body.pdf-export-mode canvas.sig-pad {
+      height: 44px !important;
+    }
+
+    body.pdf-export-mode input,
+    body.pdf-export-mode select,
+    body.pdf-export-mode textarea {
+      border: none !important;
+      border-bottom: 1px solid #64748B !important;
+      background: transparent !important;
+      padding: 1px 2px !important;
+      font-size: 7pt !important;
+      color: #0F172A !important;
+      width: 100% !important;
+    }
+
+    /* ==========================================================================
+       NATIVE BROWSER @MEDIA PRINT (A4 PORTRAIT OFFICIAL FORM LAYOUT)
+    ========================================================================== */
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        box-shadow: none !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-only {
+        display: block !important;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        font-size: 8pt !important;
+        line-height: 1.18 !important;
+        width: 100% !important;
+      }
+
+      main {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      main > * + *,
+      #checklist-sections-wrapper > * + * {
+        margin-top: 3px !important;
+      }
+
+      header.screen-header {
+        display: none !important;
+      }
+
+      #print-letterhead {
+        margin-bottom: 2px !important;
+        padding: 1.5px 3px !important;
+        border-bottom-width: 1.5px !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      #print-letterhead img {
+        height: 22px !important;
+      }
+
+      #print-kpi-bar {
+        display: block !important;
+        margin-bottom: 2px !important;
+        padding: 2px 4px !important;
+        border-width: 1.2px !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      #print-kpi-grid {
+        display: grid !important;
+        grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+        gap: 2px !important;
+      }
+
+      #print-kpi-grid > div {
+        padding: 1px 4px !important;
+        border-width: 1px !important;
+      }
+
+      #print-kpi-grid > div > div:first-child {
+        font-size: 5.2pt !important;
+        line-height: 1.05 !important;
+      }
+
+      #print-kpi-grid > div > div:last-child {
+        font-size: 7.4pt !important;
+        line-height: 1.1 !important;
+        margin-top: 0 !important;
+      }
+
+      #print-kpi-grid .col-span-2 {
+        grid-column: span 2 / span 2 !important;
+      }
+
+      #print-kpi-bar .h-2\.5 {
+        height: 3.5px !important;
+        margin-top: 1px !important;
+      }
+
+      #sec-identity {
+        margin-bottom: 3px !important;
+        padding: 2.5px 5px !important;
+      }
+
+      #sec-identity > div:first-child {
+        padding: 1.5px 0 2px 0 !important;
+        margin-bottom: 2px !important;
+      }
+
+      .panel-section {
+        border: 1.2px solid #0F294A !important;
+        background-color: #FFFFFF !important;
+        margin-top: 0 !important;
+        margin-bottom: 3px !important;
+        padding: 3px 5px !important;
+        break-inside: auto !important;
+      }
+
+      .panel-section.p-0-print {
+        padding: 0 !important;
+      }
+
+      .panel-section > div:first-child {
+        padding: 3px 6px !important;
+        margin-bottom: 0 !important;
+        border-bottom-width: 1.5px !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+      }
+
+      .panel-section h2 {
+        font-size: 8pt !important;
+        line-height: 1.15 !important;
+      }
+
+      .panel-section h3 {
+        font-size: 7.2pt !important;
+        margin-bottom: 2px !important;
+        padding-bottom: 1px !important;
+      }
+
+      .panel-section p {
+        font-size: 6.3pt !important;
+        line-height: 1.15 !important;
+      }
+
+      .meta-grid-print {
+        display: grid !important;
+        grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+        gap: 2px 6px !important;
+        padding-top: 2px !important;
+        width: 100% !important;
+      }
+
+      .meta-grid-print > div {
+        min-width: 0 !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      .meta-grid-print > .md\:col-span-6 {
+        grid-column: span 6 / span 6 !important;
+      }
+
+      .meta-grid-print > .md\:col-span-4 {
+        grid-column: span 4 / span 4 !important;
+      }
+
+      .meta-grid-print > .md\:col-span-3 {
+        grid-column: span 3 / span 3 !important;
+      }
+
+      .meta-grid-print label {
+        font-size: 5.8pt !important;
+        margin-bottom: 0 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+      }
+
+      select,
+      input[type="date"],
+      input[type="time"] {
+        -webkit-appearance: none !important;
+        -moz-appearance: none !important;
+        appearance: none !important;
+        background-image: none !important;
+        padding-right: 2px !important;
+      }
+
+      select::-ms-expand,
+      input[type="date"]::-webkit-calendar-picker-indicator,
+      input[type="time"]::-webkit-calendar-picker-indicator {
+        display: none !important;
+        -webkit-appearance: none !important;
+      }
+
+      #doc-initial-badge {
+        padding: 1px 5px !important;
+        font-size: 6.8pt !important;
+      }
+
+      /* Compact 2-Column Checklist Grid in Native Browser Print */
+      .checklist-items-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 3px !important;
+        padding: 4px !important;
+        background-color: #F8FAFC !important;
+      }
+
+      .checklist-items-grid > :not([hidden]) ~ :not([hidden]) {
+        border-top-width: 1px !important;
+      }
+
+      .checklist-row {
+        border: 1px solid #CBD5E1 !important;
+        padding: 3px 5px !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+      }
+
+      .checklist-row .row-main {
+        display: flex !important;
+        align-items: flex-start !important;
+        justify-content: space-between !important;
+        gap: 4px !important;
+      }
+
+      .checklist-row .item-code-badge {
+        width: 22px !important;
+        height: 14px !important;
+        font-size: 6.2pt !important;
+        margin-top: 0 !important;
+      }
+
+      .checklist-row .item-text {
+        font-size: 6.9pt !important;
+        line-height: 1.15 !important;
+      }
+
+      .checklist-row .status-group {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        gap: 2px !important;
+        flex-shrink: 0 !important;
+        align-self: flex-start !important;
+      }
+
+      .checklist-row .status-pill {
+        padding: 1px 3.5px !important;
+        font-size: 5.8pt !important;
+        border-width: 1px !important;
+      }
+
+      .checklist-row .row-notes {
+        margin-top: 2px !important;
+        padding-left: 26px !important;
+        display: grid !important;
+        grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+        gap: 3px !important;
+      }
+
+      .checklist-row .row-notes > .sm\:col-span-8 {
+        grid-column: span 8 / span 8 !important;
+      }
+
+      .checklist-row .row-notes > .sm\:col-span-4 {
+        grid-column: span 4 / span 4 !important;
+      }
+
+      input.print-hide-empty:placeholder-shown,
+      textarea.print-hide-empty:placeholder-shown {
+        display: none !important;
+      }
+
+      .row-notes:not(:has(input:not(:placeholder-shown))),
+      .print-notes-block:not(:has(textarea:not(:placeholder-shown), input[type="checkbox"]:checked)) {
+        display: none !important;
+      }
+
+      /* Compact 2-Column Summary & NOK Grid in Native Browser Print */
+      .summary-2col-print {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 5px !important;
+        align-items: stretch !important;
+        margin-bottom: 4px !important;
+      }
+
+      .summary-2col-print > div {
+        margin-bottom: 0 !important;
+      }
+
+      .summary-2col-print:has(> .print-notes-block:not(:has(textarea:not(:placeholder-shown), input[type="checkbox"]:checked))) {
+        grid-template-columns: 1fr !important;
+      }
+
+      #nok-summary-list:has(> li:nth-child(2)) {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 3px !important;
+      }
+
+      #nok-summary-list:has(> li:nth-child(2)) > li {
+        margin-top: 0 !important;
+        font-size: 6.6pt !important;
+        line-height: 1.15 !important;
+      }
+
+      /* Photo Grids & Uncropped Framing in Native Print */
+      .photo-block-print {
+        padding-top: 3px !important;
+        margin-top: 3px !important;
+      }
+
+      .photo-block-print:not(:has(img)) {
+        display: none !important;
+      }
+
+      .photo-grid-print {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 4px !important;
+        align-items: start !important;
+      }
+
+      .photo-card-print {
+        display: flex !important;
+        flex-direction: column !important;
+        border: 1px solid #94A3B8 !important;
+        background: #FFFFFF !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      .photo-frame-print {
+        background-color: #F8FAFC !important;
+        border-bottom: 1px solid #CBD5E1 !important;
+        padding: 2px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+      }
+
+      .photo-grid-print img {
+        height: auto !important;
+        max-height: 105px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        object-fit: contain !important;
+        display: block !important;
+        margin: 0 auto !important;
+      }
+
+      .item-photo-grid img {
+        height: auto !important;
+        max-height: 95px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        object-fit: contain !important;
+        display: block !important;
+        margin: 0 auto !important;
+      }
+
+      .photo-caption-area {
+        padding: 2px 4px !important;
+        background: #FFFFFF !important;
+      }
+
+      .photo-caption-input {
+        display: none !important;
+      }
+
+      .pdf-caption-text {
+        display: block !important;
+        font-size: 6.4pt !important;
+        line-height: 1.2 !important;
+        color: #0F172A !important;
+        word-break: break-word !important;
+        overflow-wrap: break-word !important;
+        white-space: pre-wrap !important;
+      }
+
+      .item-photo-wrapper {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      .item-photo-wrapper:not(:has(img)) {
+        display: none !important;
+      }
+
+      .item-photo-grid {
+        padding-left: 26px !important;
+        margin-top: 3px !important;
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 4px !important;
+        align-items: start !important;
+      }
+
+      #nok-summary-box {
+        margin-bottom: 3px !important;
+        padding: 4px 5px !important;
+      }
+
+      .signature-grid-print {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 5px !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      .signature-box {
+        padding: 3px 5px !important;
+        border-width: 1px !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      canvas.sig-pad {
+        height: 44px !important;
+      }
+
+      input, select, textarea {
+        border: none !important;
+        border-bottom: 1px solid #64748B !important;
+        background: transparent !important;
+        padding: 1px 2px !important;
+        font-size: 7pt !important;
+        line-height: 1.15 !important;
+        box-shadow: none !important;
+        color: #0F172A !important;
+        width: 100% !important;
+      }
+
+      @page {
+        size: A4 portrait;
+        margin: 6mm 8mm;
+      }
+    }
+  </style>
+</head>
+<body class="pb-28 sm:pb-12">
+
+  <!-- LOADING OVERLAY FOR PDF GENERATION IN APK -->
+  <div id="pdf-loading-overlay" class="fixed inset-0 z-50 hidden bg-slate-950/80 flex flex-col items-center justify-center p-4 no-print">
+    <div class="bg-white border-2 border-[#0F294A] p-6 max-w-sm w-full text-center shadow-2xl">
+      <div class="w-10 h-10 border-4 border-[#0F294A] border-t-amber-500 animate-spin mx-auto mb-3"></div>
+      <div class="text-sm font-extrabold uppercase text-[#0F294A]">Membuat Dokumen PDF...</div>
+      <p id="pdf-loading-sub" class="text-xs text-slate-600 mt-1">Menyusun dokumen Inspeksi Harian Hauling Road A4</p>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-3 sm:px-0 pointer-events-none no-print"></div>
+
+  <!-- CONFIRMATION MODAL -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 flex items-center justify-center p-4 no-print">
+    <div class="bg-white border-2 border-[#0F294A] max-w-md w-full p-5 shadow-2xl">
+      <div class="flex items-center gap-3 border-b-2 border-slate-200 pb-3 mb-3">
+        <div class="w-9 h-9 bg-amber-500 text-slate-950 flex items-center justify-center font-extrabold">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <h3 id="confirm-modal-title" class="text-sm font-extrabold uppercase tracking-wide text-[#0F294A]">Konfirmasi Tindakan</h3>
+      </div>
+      <p id="confirm-modal-message" class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-5"></p>
+      <div class="flex justify-end gap-2">
+        <button type="button" id="confirm-cancel-btn" class="px-4 py-2 border-2 border-slate-300 bg-white hover:bg-slate-100 text-slate-800 text-xs font-bold uppercase">
+          Batal
+        </button>
+        <button type="button" id="confirm-ok-btn" class="px-4 py-2 bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold uppercase">
+          Ya, Lanjutkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHOTO LIGHTBOX MODAL (PERBESAR FOTO BUKTI) -->
+  <div id="photo-lightbox-modal" class="fixed inset-0 z-50 hidden bg-slate-950/90 flex items-center justify-center p-3 sm:p-6 no-print" onclick="if(event.target===this) closePhotoLightbox()">
+    <div class="bg-white border-2 border-amber-500 max-w-3xl w-full shadow-2xl overflow-hidden">
+      <div class="bg-[#0F294A] text-white px-4 py-2.5 flex items-center justify-between gap-2 border-b-2 border-amber-500">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="lightbox-code-badge" class="bg-amber-500 text-slate-950 font-mono font-extrabold text-xs px-2 py-0.5 shrink-0">A.1</span>
+          <span id="lightbox-caption-title" class="text-xs sm:text-sm font-bold truncate">Pratinjau Foto Bukti</span>
+        </div>
+        <button type="button" onclick="closePhotoLightbox()" class="px-2.5 py-1 bg-rose-700 hover:bg-rose-600 text-white text-xs font-extrabold uppercase shrink-0">
+          <i class="fa-solid fa-xmark mr-1"></i> Tutup
+        </button>
+      </div>
+      <div class="bg-slate-900 flex items-center justify-center p-2 max-h-[75vh] overflow-auto">
+        <img id="lightbox-img" src="" alt="Perbesar Foto" class="max-w-full max-h-[70vh] object-contain" />
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY TOP SCREEN HEADER (COPIED EXACTLY FROM REFERENCE) -->
+  <header class="screen-header sticky top-0 z-40 bg-[#0F294A] text-white border-b-4 border-amber-500 shadow-lg no-print">
+    <!-- Top Corporate Status Bar -->
+    <div class="bg-[#091A30] border-b border-white/10">
+      <div class="max-w-6xl mx-auto px-3 sm:px-6 py-1.5 flex items-center justify-between gap-2 text-[11px]">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="bg-amber-500 text-slate-950 font-extrabold px-2 py-0.5 uppercase tracking-wider text-[10px] shrink-0">
+            SPT GROUP
+          </span>
+          <span id="header-entity-badge" class="font-semibold text-slate-200 truncate">
+            PT Sandai Persada Tambang (SPT)
+          </span>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="hidden md:flex items-center gap-1.5 bg-white/5 border border-white/15 px-2.5 py-0.5">
+            <span class="text-slate-400 uppercase text-[10px] font-bold">No. Dok:</span>
+            <strong id="header-docno-preview" class="font-mono text-amber-300 text-[11px]">SPT-HRD-20261220-001</strong>
+          </div>
+          <span id="save-status-badge" class="inline-flex items-center gap-1.5 text-emerald-300 font-semibold">
+            <span class="w-2 h-2 bg-emerald-400 inline-block"></span>
+            <span id="save-status-text">Draf Tersimpan</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Branding & Action Bar -->
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 sm:py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Left: Logo Frame + Structured Title Block -->
+        <div class="flex items-center justify-between sm:justify-start gap-3 sm:gap-4 min-w-0">
+          <div class="flex items-center gap-3 sm:gap-3.5 min-w-0">
+            <!-- Dual Logo Frame -->
+            <div class="bg-white border-2 border-amber-400 px-2.5 py-1.5 flex items-center gap-2.5 shrink-0 shadow-sm">
+              <img id="screen-logo-group"
+                   crossorigin="anonymous"
+                   src="https://drive.google.com/thumbnail?id=1_LHocTQd2GAnvY-gdH0pdiDKh7iDjzQT&sz=w400"
+                   data-fallback-1="https://lh3.googleusercontent.com/d/1_LHocTQd2GAnvY-gdH0pdiDKh7iDjzQT"
+                   data-fallback-2="https://drive.google.com/thumbnail?id=1X6AqKlsYYIsEmUWJJfLF8TMPJUUPUURa&sz=w400"
+                   alt="Logo SPT Group"
+                   class="logo-transparent h-8 sm:h-10 w-auto object-contain"
+                   onload="stripBlackBackgroundFromLogo(this)"
+                   onerror="handleLogoError(this, 'SPT GROUP')" />
+              <div id="screen-logo-divider" class="h-7 sm:h-8 w-[1.5px] bg-slate-300"></div>
+              <img id="screen-logo-sub"
+                   crossorigin="anonymous"
+                   src="https://drive.google.com/thumbnail?id=1tXbep_7y9pM2OY31j81kcU69glyRC1rA&sz=w400"
+                   data-fallback-1="https://lh3.googleusercontent.com/d/1tXbep_7y9pM2OY31j81kcU69glyRC1rA"
+                   data-fallback-2="https://drive.google.com/thumbnail?id=1_LHocTQd2GAnvY-gdH0pdiDKh7iDjzQT&sz=w400"
+                   alt="Logo Entitas"
+                   class="logo-transparent h-8 sm:h-10 w-auto object-contain"
+                   onload="stripBlackBackgroundFromLogo(this)"
+                   onerror="handleLogoError(this, 'SPT')" />
+            </div>
+
+            <!-- Title & Department Subtitle -->
+            <div class="min-w-0 border-l-2 border-amber-500/70 pl-3">
+              <div class="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-widest text-amber-400 leading-tight">
+                <i class="fa-solid fa-helmet-safety text-[10px]"></i>
+                <span class="truncate">HSE / K3LH &amp; OPERASIONAL TAMBANG</span>
+              </div>
+              <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white uppercase leading-none mt-1">
+                INSPEKSI HARIAN HAULING ROAD
+              </h1>
+              <p class="hidden sm:block text-[11px] text-slate-300 mt-1 truncate">
+                Pemeriksaan Keselamatan &amp; Kelayakan Jalan Angkut Sebelum Kegiatan Hauling Dilaksanakan
+              </p>
+            </div>
+          </div>
+
+          <!-- Mobile Quick Reset Button -->
+          <button type="button" onclick="confirmReset()" title="Reset Form"
+            class="sm:hidden px-2.5 py-2 bg-rose-700/90 hover:bg-rose-700 border border-rose-500 text-white text-xs font-bold uppercase shrink-0">
+            <i class="fa-solid fa-rotate-left"></i>
+          </button>
+        </div>
+
+        <!-- Right: Desktop Action Toolbar -->
+        <div class="hidden sm:flex items-center justify-end gap-1.5 shrink-0">
+          <button type="button" onclick="saveDraftManual()"
+            class="px-3 py-2 bg-emerald-600 hover:bg-emerald-500 border border-emerald-400/50 text-white text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-floppy-disk"></i> Simpan
+          </button>
+          <button type="button" onclick="copyReportToWhatsApp()" title="Salin Ringkasan Laporan ke WhatsApp"
+            class="px-3 py-2 bg-[#25D366] hover:bg-[#1EBE5D] border border-emerald-300 text-slate-950 text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 transition">
+            <i class="fa-brands fa-whatsapp text-sm"></i> Copy WA
+          </button>
+          <button type="button" onclick="exportDirectPDF()" title="Unduh PDF Langsung"
+            class="px-3 py-2 bg-amber-500 hover:bg-amber-400 border border-amber-300 text-slate-950 text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-file-pdf"></i> PDF
+          </button>
+          <button type="button" onclick="printInspection()" title="Cetak Formulir A4"
+            class="px-3 py-2 bg-[#163A66] hover:bg-slate-700 border border-slate-400/50 text-white text-xs font-extrabold uppercase tracking-wider flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-print text-amber-400"></i> Cetak
+          </button>
+          <button type="button" onclick="confirmReset()" title="Reset Form"
+            class="px-2.5 py-2 bg-rose-700 hover:bg-rose-600 border border-rose-500 text-white text-xs font-bold uppercase transition">
+            <i class="fa-solid fa-rotate-left"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main id="main-container" class="max-w-6xl mx-auto px-3 sm:px-6 pt-3 sm:pt-5 space-y-4 sm:space-y-5">
+
+    <!-- PRINT-ONLY OFFICIAL LETTERHEAD (SPT Group & Selected Subsidiary) -->
+    <div id="print-letterhead" class="print-only border-2 border-[#0F294A] mb-2">
+      <div class="grid grid-cols-12 items-stretch">
+        <!-- Kiri: Logo SPT Group & Logo Entitas -->
+        <div class="col-span-4 flex items-center justify-center gap-2.5 px-2.5 py-1.5 border-r border-[#0F294A] bg-white">
+          <img id="print-logo-group"
+               crossorigin="anonymous"
+               src="https://drive.google.com/thumbnail?id=1_LHocTQd2GAnvY-gdH0pdiDKh7iDjzQT&sz=w400"
+               data-fallback-1="https://lh3.googleusercontent.com/d/1_LHocTQd2GAnvY-gdH0pdiDKh7iDjzQT"
+               alt="Logo SPT Group"
+               class="logo-transparent h-8 w-auto object-contain"
+               onload="stripBlackBackgroundFromLogo(this)"
+               onerror="handleLogoError(this, 'SPT GROUP')" />
+          <div id="print-logo-divider" class="h-6 w-[1.5px] bg-slate-300"></div>
+          <img id="print-logo-sub"
+               crossorigin="anonymous"
+               src="https://drive.google.com/thumbnail?id=1tXbep_7y9pM2OY31j81kcU69glyRC1rA&sz=w400"
+               data-fallback-1="https://lh3.googleusercontent.com/d/1tXbep_7y9pM2OY31j81kcU69glyRC1rA"
+               alt="Logo Perusahaan"
+               class="logo-transparent h-8 w-auto object-contain"
+               onload="stripBlackBackgroundFromLogo(this)"
+               onerror="handleLogoError(this, 'SPT')" />
+        </div>
+        <!-- Tengah: Judul Resmi & Nama Perusahaan -->
+        <div class="col-span-4 flex flex-col justify-center text-center px-2 py-1.5 border-r border-[#0F294A]">
+          <div class="text-[7.5pt] font-extrabold uppercase tracking-widest text-amber-700 leading-tight">SPT GROUP</div>
+          <div id="print-company-title" class="text-[9.5pt] font-extrabold uppercase tracking-tight text-[#0F294A] leading-tight mt-0.5">
+            PT SANDAI PERSADA TAMBANG
+          </div>
+          <div class="text-[8pt] font-extrabold uppercase tracking-wider text-slate-900 bg-slate-100 border-t border-slate-300 mt-1 pt-0.5">
+            FORM INSPEKSI HARIAN HAULING ROAD
+          </div>
+        </div>
+        <!-- Kanan: Kotak Kendali Dokumen -->
+        <div class="col-span-4 flex flex-col justify-center text-[6.8pt] leading-snug text-slate-700 divide-y divide-slate-300">
+          <div class="px-2 py-0.5 flex justify-between gap-1">
+            <span class="font-bold text-slate-900">No. Dokumen:</span>
+            <span id="print-docno" class="font-mono font-extrabold text-[#0F294A]">SPT-HRD-20261220-001</span>
+          </div>
+          <div class="px-2 py-0.5 flex justify-between gap-1">
+            <span class="font-bold text-slate-900">Departemen:</span>
+            <span>HSE / K3LH &amp; Hauling Ops</span>
+          </div>
+          <div class="px-2 py-0.5 flex justify-between gap-1">
+            <span class="font-bold text-slate-900">Waktu Cetak:</span>
+            <span id="print-timestamp">-</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMPLIANCE DASHBOARD / KPI BAR & GO/NO-GO STATUS -->
+    <section id="print-kpi-bar" class="bg-white border-2 border-[#0F294A] p-2.5 sm:p-3">
+      <div id="print-kpi-grid" class="grid grid-cols-2 sm:grid-cols-6 gap-2 items-center">
+        <div class="bg-slate-50 border border-slate-300 px-2.5 py-1.5">
+          <div id="stat-checked-title" class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Total Diperiksa</div>
+          <div class="text-base sm:text-lg font-extrabold text-[#0F294A] mt-0.5">
+            <span id="stat-checked">0</span> <span class="text-[11px] font-semibold text-slate-400">/ <span id="stat-total">18</span></span>
+          </div>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-400 px-2.5 py-1.5">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-800">Sesuai (OK)</div>
+          <div id="stat-ok" class="text-base sm:text-lg font-extrabold text-emerald-700 mt-0.5">0</div>
+        </div>
+        <div class="bg-rose-50 border border-rose-400 px-2.5 py-1.5">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-rose-800">Temuan (NOK)</div>
+          <div class="flex items-baseline gap-1.5 mt-0.5">
+            <span id="stat-nok" class="text-base sm:text-lg font-extrabold text-rose-700">0</span>
+            <span id="stat-crit-tag" class="text-[10px] font-extrabold uppercase text-rose-800">(0 Kritis)</span>
+          </div>
+        </div>
+        <div class="bg-slate-100 border border-slate-300 px-2.5 py-1.5">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-600">N/A (Tidak Berlaku)</div>
+          <div id="stat-na" class="text-base sm:text-lg font-extrabold text-slate-700 mt-0.5">0</div>
+        </div>
+        <div class="col-span-2 bg-[#0F294A] text-white border border-[#0F294A] px-3 py-1.5">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Skor Kepatuhan K3</span>
+            <span id="stat-score-label" class="text-[10px] font-extrabold uppercase px-1.5 py-0.5 bg-slate-700 text-slate-200">BELUM DINILAI</span>
+          </div>
+          <div class="flex items-center gap-2.5 mt-1">
+            <div id="stat-score" class="text-lg sm:text-xl font-extrabold text-white leading-none">0%</div>
+            <div class="flex-1 h-2.5 bg-slate-700 overflow-hidden">
+              <div id="stat-progress-bar" class="h-full bg-amber-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. IDENTITAS DOKUMEN & LOKASI OPERASIONAL HAULING ROAD -->
+    <section id="sec-identity" class="panel-section bg-white border-2 border-[#0F294A] p-4 sm:p-5">
+      <div class="flex items-center justify-between border-b-2 border-[#0F294A] pb-2.5 mb-3.5">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 bg-[#0F294A] text-amber-400 flex items-center justify-center font-extrabold text-xs no-print">
+            <i class="fa-solid fa-road"></i>
+          </span>
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold uppercase tracking-wide text-[#0F294A]">
+              1. Identitas Dokumen &amp; Lokasi Operasional Hauling Road
+            </h2>
+            <p class="text-[11px] text-slate-600 no-print">Wajib diisi &amp; diverifikasi sebelum kegiatan hauling dilaksanakan</p>
+          </div>
+        </div>
+        <span class="hidden sm:inline-block bg-amber-100 border border-amber-400 px-2 py-0.5 text-[10px] font-extrabold uppercase text-amber-900 no-print">
+          Pre-Hauling Check
+        </span>
+      </div>
+
+      <div class="meta-grid-print grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4">
+        <!-- Perusahaan Dropdown (6 cols) -->
+        <div class="md:col-span-6">
+          <label for="meta-company" class="block text-[11px] font-extrabold uppercase tracking-wider text-[#0F294A] mb-1">
+            Nama Perusahaan <span class="text-rose-600">*</span>
+          </label>
+          <select id="meta-company" onchange="handleCompanyChange()" class="meta-field w-full border-2 border-slate-400 bg-white px-3 py-2 text-xs sm:text-sm font-bold text-slate-900 focus:border-[#0F294A] outline-none">
+            <option value="PT Sandai Persada Tambang">PT Sandai Persada Tambang (SPT)</option>
+            <option value="PT Labai Persada Tambang">PT Labai Persada Tambang (LPT)</option>
+            <option value="PT Sandai Kemakmuran Utama">PT Sandai Kemakmuran Utama (SKU)</option>
+          </select>
+        </div>
+
+        <!-- Nomor Dokumen Otomatis (6 cols) -->
+        <div class="md:col-span-6">
+          <div class="flex items-center justify-between mb-1">
+            <label for="meta-docno" class="block text-[11px] font-extrabold uppercase tracking-wider text-[#0F294A]">
+              Nomor Dokumen Inspeksi <span class="text-rose-600">*</span>
+            </label>
+            <button type="button" onclick="regenerateDocNumber()" class="no-print text-[10px] font-bold uppercase text-[#0F294A] hover:text-amber-600 underline">
+              <i class="fa-solid fa-arrows-rotate mr-0.5"></i> Perbarui Nomor
+            </button>
+          </div>
+          <div class="flex items-stretch">
+            <span id="doc-initial-badge" class="bg-[#0F294A] text-amber-400 px-3 flex items-center text-xs font-extrabold font-mono border-2 border-[#0F294A]">
+              SPT
+            </span>
+            <input type="text" id="meta-docno" value="" placeholder="SPT-HRD-YYYYMMDD-001"
+              class="meta-field flex-1 border-2 border-l-0 border-slate-400 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-mono font-bold text-[#0F294A] focus:border-[#0F294A] focus:bg-white outline-none" />
+          </div>
+        </div>
+
+        <!-- Tanggal (3 cols) -->
+        <div class="md:col-span-3">
+          <label for="meta-date" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-700 mb-1">
+            Tanggal Inspeksi <span class="text-rose-600">*</span>
+          </label>
+          <input type="date" id="meta-date" onchange="syncDocDateFromInput()"
+            class="meta-field w-full border-2 border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:border-[#0F294A] outline-none" />
+        </div>
+
+        <!-- Jam (3 cols) -->
+        <div class="md:col-span-3">
+          <label for="meta-time" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-700 mb-1">
+            Jam Pra-Hauling
+          </label>
+          <input type="time" id="meta-time"
+            class="meta-field w-full border-2 border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:border-[#0F294A] outline-none" />
+        </div>
+
+        <!-- Shift (3 cols) -->
+        <div class="md:col-span-3">
+          <label for="meta-shift" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-700 mb-1">
+            Shift Kerja
+          </label>
+          <select id="meta-shift" class="meta-field w-full border-2 border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:border-[#0F294A] outline-none">
+            <option value="Shift 1 (Siang / Day)">Shift 1 (Siang / Day)</option>
+            <option value="Shift 2 (Malam / Night)">Shift 2 (Malam / Night)</option>
+          </select>
+        </div>
+
+        <!-- Kondisi Cuaca (3 cols) -->
+        <div class="md:col-span-3">
+          <label for="meta-weather" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-700 mb-1">
+            Kondisi Cuaca &amp; Permukaan
+          </label>
+          <select id="meta-weather" onchange="updateWeatherAdvisory()" class="meta-field w-full border-2 border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:border-[#0F294A] outline-none">
+            <option value="Cerah / Jalan Kering">Cerah / Jalan Kering</option>
+            <option value="Berawan / Lembab">Berawan / Lembab</option>
+            <option value="Gerimis / Pasca Hujan (Wajib Blading)">Gerimis / Pasca Hujan (Wajib Blading)</option>
+            <option value="Hujan Deras / Licin (Standby Aman)">Hujan Deras / Licin (Standby Aman)</option>
+          </select>
+        </div>
+
+        <!-- Segmen Hauling Road KM Awal - Akhir (4 cols) -->
+        <div class="md:col-span-4">
+          <label for="meta-site" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-700 mb-1">
+            Segmen Hauling Road (KM Awal – KM Akhir) <span class="text-rose-600">*</span>
+          </label>
+          <input type="text" id="meta-site" placeholder="Contoh: KM 00+000 Pit Utara s/d KM 18+500 Jetty"
+            class="meta-field w-full border-2 border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 focus:border-[#0F294A] outline-none" />
+        </div>
+
+        <!-- Nama Inspektur K3 (4 cols) -->
+        <div class="md:col-span-4">
+          <label for="meta-inspector" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-700 mb-1">
+            Nama Inspektur K3 / Safety Officer <span class="text-rose-600">*</span>
+          </label>
+          <input type="text" id="meta-inspector" placeholder="Nama lengkap petugas inspeksi"
+            class="meta-field w-full border-2 border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-[#0F294A] outline-none" />
+        </div>
+
+        <!-- Pengawas / Foreman Hauling (4 cols) -->
+        <div class="md:col-span-4">
+          <label for="meta-role" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-700 mb-1">
+            Pengawas / Foreman Hauling &amp; Road Maint.
+          </label>
+          <input type="text" id="meta-role" placeholder="Contoh: Foreman Hauling / Pengawas Road Maint."
+            class="meta-field w-full border-2 border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-900 focus:border-[#0F294A] outline-none" />
+        </div>
+      </div>
+
+      <!-- Weather Impact Strip -->
+      <div id="weather-advisory-strip" class="mt-3 border border-emerald-400 bg-emerald-50 px-3 py-1.5 flex items-center gap-2 text-xs text-emerald-950">
+        <span id="weather-advisory-badge" class="bg-emerald-700 text-white text-[10px] font-extrabold uppercase px-2 py-0.5 shrink-0">KONDISI NORMAL</span>
+        <span id="weather-advisory-text" class="font-medium">Permukaan kering &amp; traksi optimal. Pastikan jadwal penyiraman Water Truck berjalan untuk mengendalikan debu tanpa over-watering.</span>
+      </div>
+    </section>
+
+    <!-- 2. NAVIGASI CEPAT KATEGORI & KONTROL MASSAL -->
+    <section class="bg-white border-2 border-[#0F294A] p-3.5 sm:p-4 no-print">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-slate-200">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 bg-amber-500 text-slate-950 flex items-center justify-center font-extrabold text-xs shrink-0">
+            <i class="fa-solid fa-clipboard-check"></i>
+          </div>
+          <div>
+            <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wide text-[#0F294A]">
+              2. Checklist Pemeriksaan Pre-Hauling Road (4 Kategori Utama)
+            </h2>
+            <p class="text-[11px] text-slate-600">
+              Item berlabel <span class="bg-rose-700 text-white font-extrabold px-1 text-[9px]">KRITIS</span> yang berstatus <strong>NOK</strong> otomatis menetapkan status <strong>STOP HAULING (NO-GO)</strong>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+          <button type="button" onclick="markAllGlobalOK()"
+            class="px-3 py-1.5 bg-emerald-700 hover:bg-emerald-600 text-white text-[11px] font-extrabold uppercase tracking-wider transition">
+            <i class="fa-solid fa-check-double mr-1"></i> Tandai Semua OK
+          </button>
+          <button type="button" onclick="exportCSV()"
+            class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 border border-slate-400 text-[#0F294A] text-[11px] font-extrabold uppercase tracking-wider transition">
+            <i class="fa-solid fa-file-csv mr-1 text-emerald-700"></i> Ekspor CSV
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Category Status Pills -->
+      <div id="area-status-pills" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 pt-3">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- 3. DYNAMIC CHECKLIST SECTIONS (A - D) -->
+    <div id="checklist-sections-wrapper" class="space-y-4 sm:space-y-5"></div>
+
+    <!-- 4. EVALUASI GO / NO-GO HAULING, REKAP TEMUAN NOK & 3 TANDA TANGAN DIGITAL -->
+    <section id="sec-summary-sign" class="panel-section bg-white border-2 border-[#0F294A] p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2.5 border-b-2 border-[#0F294A] pb-2.5 mb-3.5">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 bg-[#0F294A] text-amber-400 flex items-center justify-center font-extrabold text-xs no-print">
+            <i class="fa-solid fa-traffic-light"></i>
+          </span>
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold uppercase tracking-wide text-[#0F294A]">
+              3. Keputusan Kelayakan Hauling (Go / No-Go), Rekap NOK &amp; Pengesahan
+            </h2>
+            <p class="text-[11px] text-slate-600 no-print">Evaluasi otomatis kelayakan operasi jalur hauling dan pengesahan 3 pejabat terkait</p>
+          </div>
+        </div>
+        <button type="button" onclick="copyReportToWhatsApp()"
+          class="no-print px-3.5 py-2 bg-[#25D366] hover:bg-[#1EBE5D] border-2 border-[#0F294A] text-slate-950 text-xs font-extrabold uppercase tracking-wider flex items-center gap-2 transition shadow-sm">
+          <i class="fa-brands fa-whatsapp text-sm"></i>
+          <span>Salin Laporan ke WhatsApp</span>
+        </button>
+      </div>
+
+      <!-- Automated Go / No-Go Decision Banner -->
+      <div id="gonogo-banner" class="border-2 border-slate-400 bg-slate-50 p-3.5 sm:p-4 mb-4 transition-colors">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-600">Rekomendasi Sistem K3:</span>
+              <span id="gonogo-chip" class="px-2.5 py-0.5 bg-slate-700 text-white text-[11px] font-extrabold uppercase tracking-wider">
+                MENUNGGU PEMERIKSAAN
+              </span>
+            </div>
+            <h3 id="gonogo-title" class="text-sm sm:text-lg font-extrabold uppercase text-[#0F294A]">
+              Lengkapi Seluruh Parameter Pemeriksaan Pre-Hauling Road
+            </h3>
+            <p id="gonogo-desc" class="text-xs text-slate-700">
+              Sistem mengevaluasi temuan kritis (tanggul/bundwall, jalan amblas/licin, jarak pandang, radio komunikasi) untuk menentukan izin operasi hauling.
+            </p>
+          </div>
+
+          <!-- Override / Speed Limit Control -->
+          <div class="bg-white border-2 border-[#0F294A] p-2.5 shrink-0 lg:w-72">
+            <label for="meta-decision-override" class="block text-[10px] font-extrabold uppercase tracking-wider text-[#0F294A] mb-1">
+              Penetapan Keputusan Akhir &amp; Batas Kecepatan:
+            </label>
+            <select id="meta-decision-override" onchange="recalculateStats()"
+              class="meta-field w-full border border-slate-400 bg-slate-50 px-2.5 py-1.5 text-xs font-extrabold text-slate-900 outline-none focus:border-[#0F294A]">
+              <option value="AUTO">Otomatis Sesuai Hasil Evaluasi</option>
+              <option value="GO">LAYAK HAULING (GO - Max 40-50 km/jam)</option>
+              <option value="CAUTION">BERSYARAT / CAUTION (Max 25-30 km/jam)</option>
+              <option value="NOGO">STOP HAULING / NO-GO (Jalan Ditutup)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wrapper 2 Kolom Cetak/PDF untuk Catatan Umum & Ringkasan Temuan NOK -->
+      <div class="summary-2col-print">
+        <!-- Critical Notes & SWA Flag -->
+        <div class="print-notes-block mb-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <label for="meta-critical-notes" class="text-[11px] font-extrabold uppercase tracking-wider text-[#0F294A]">
+              Instruksi Perbaikan &amp; Penugasan Support (Grader / Water Truck)
+            </label>
+            <label class="inline-flex items-center gap-2 px-2.5 py-1 bg-rose-50 border-2 border-rose-600 text-rose-800 text-[11px] font-extrabold uppercase cursor-pointer">
+              <input type="checkbox" id="meta-swa" class="meta-field w-4 h-4 accent-rose-700" />
+              <span>Stop Work Authority (SWA) / Stop Hauling</span>
+            </label>
+          </div>
+          <textarea id="meta-critical-notes" rows="2" placeholder="Tuliskan lokasi KM temuan, batas kecepatan khusus, atau instruksi perbaikan sebelum hauling dimulai..."
+            class="meta-field print-hide-empty w-full border-2 border-slate-400 bg-white p-2.5 text-xs sm:text-sm text-slate-900 focus:border-[#0F294A] outline-none"></textarea>
+        </div>
+
+        <!-- Auto NOK Summary List -->
+        <div id="nok-summary-box" class="mb-4 border-2 border-slate-300 bg-slate-50 p-3">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-rose-700">
+              <i class="fa-solid fa-circle-exclamation mr-1"></i> Ringkasan Temuan Ketidaksesuaian (NOK)
+            </span>
+            <span id="nok-summary-count" class="bg-rose-700 text-white text-[10px] font-extrabold px-2 py-0.5 uppercase">0 Temuan</span>
+          </div>
+          <ul id="nok-summary-list" class="text-xs text-slate-700 space-y-1">
+            <li class="text-slate-500 italic">Belum ada temuan NOK yang dicatat.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3 Signature Pads -->
+      <div class="signature-grid-print grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        <!-- Signer 1: Inspektur K3 -->
+        <div class="signature-box border-2 border-slate-400 bg-white p-3 flex flex-col">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-1.5 mb-2">
+            <span class="text-[11px] font-extrabold uppercase text-[#0F294A]">1. Diperiksa Oleh (Inspektur K3)</span>
+            <button type="button" onclick="clearSignature(1)" class="no-print text-[10px] font-bold uppercase text-rose-600 hover:underline">
+              Hapus TTD
+            </button>
+          </div>
+          <canvas id="sig-canvas-1" class="sig-pad w-full h-24 border border-slate-300 mb-2"></canvas>
+          <input type="text" id="sig-name-1" placeholder="Nama Inspektur K3 / Safety Officer"
+            class="meta-field w-full border border-slate-300 px-2.5 py-1 text-xs font-bold text-slate-900 mb-1 outline-none focus:border-[#0F294A]" />
+          <input type="text" id="sig-title-1" value="HSE Inspector / Safety Officer"
+            class="meta-field w-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] text-slate-600 outline-none" />
+        </div>
+
+        <!-- Signer 2: Pengawas / Foreman Hauling -->
+        <div class="signature-box border-2 border-slate-400 bg-white p-3 flex flex-col">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-1.5 mb-2">
+            <span class="text-[11px] font-extrabold uppercase text-[#0F294A]">2. Diverifikasi (Pengawas Hauling)</span>
+            <button type="button" onclick="clearSignature(2)" class="no-print text-[10px] font-bold uppercase text-rose-600 hover:underline">
+              Hapus TTD
+            </button>
+          </div>
+          <canvas id="sig-canvas-2" class="sig-pad w-full h-24 border border-slate-300 mb-2"></canvas>
+          <input type="text" id="sig-name-2" placeholder="Nama Foreman Hauling / Road Maint."
+            class="meta-field w-full border border-slate-300 px-2.5 py-1 text-xs font-bold text-slate-900 mb-1 outline-none focus:border-[#0F294A]" />
+          <input type="text" id="sig-title-2" value="Foreman Hauling / Road Maintenance"
+            class="meta-field w-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] text-slate-600 outline-none" />
+        </div>
+
+        <!-- Signer 3: KTT / PJO -->
+        <div class="signature-box border-2 border-slate-400 bg-white p-3 flex flex-col">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-1.5 mb-2">
+            <span class="text-[11px] font-extrabold uppercase text-[#0F294A]">3. Disetujui Oleh (KTT / PJO)</span>
+            <button type="button" onclick="clearSignature(3)" class="no-print text-[10px] font-bold uppercase text-rose-600 hover:underline">
+              Hapus TTD
+            </button>
+          </div>
+          <canvas id="sig-canvas-3" class="sig-pad w-full h-24 border border-slate-300 mb-2"></canvas>
+          <input type="text" id="sig-name-3" placeholder="Nama KTT / PJO"
+            class="meta-field w-full border border-slate-300 px-2.5 py-1 text-xs font-bold text-slate-900 mb-1 outline-none focus:border-[#0F294A]" />
+          <input type="text" id="sig-title-3" value="Kepala Teknik Tambang (KTT) / PJO"
+            class="meta-field w-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] text-slate-600 outline-none" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MOBILE / APK STICKY BOTTOM ACTION & COMPLIANCE BAR -->
+  <div class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0F294A] text-white border-t-2 border-amber-500 px-2.5 py-2 shadow-2xl no-print">
+    <div class="flex items-center justify-between gap-2 mb-1.5 pb-1 border-b border-white/15">
+      <span class="text-[10px] uppercase font-extrabold tracking-wider text-amber-400">Status Hauling Road</span>
+      <div class="text-xs font-extrabold leading-none">
+        <span id="mobile-decision-short" class="text-amber-300 mr-1.5">BELUM LENGKAP</span>
+        <span class="text-white" id="mobile-score">0%</span>
+        <span class="text-[10px] font-semibold text-slate-300 ml-1">(<span id="mobile-checked">0</span>/<span id="mobile-total">18</span>)</span>
+      </div>
+    </div>
+    <div class="grid grid-cols-4 gap-1.5">
+      <button type="button" onclick="saveDraftManual()"
+        class="px-1.5 py-2 bg-emerald-600 hover:bg-emerald-500 border border-emerald-400/50 text-white text-[10px] font-extrabold uppercase tracking-wider flex items-center justify-center gap-1 transition">
+        <i class="fa-solid fa-floppy-disk"></i><span>Simpan</span>
+      </button>
+      <button type="button" onclick="copyReportToWhatsApp()"
+        class="px-1.5 py-2 bg-[#25D366] hover:bg-[#1EBE5D] border border-emerald-300 text-slate-950 text-[10px] font-extrabold uppercase tracking-wider flex items-center justify-center gap-1 transition">
+        <i class="fa-brands fa-whatsapp text-xs"></i><span>Copy WA</span>
+      </button>
+      <button type="button" onclick="exportDirectPDF()"
+        class="px-1.5 py-2 bg-amber-500 hover:bg-amber-400 border border-amber-300 text-slate-950 text-[10px] font-extrabold uppercase tracking-wider flex items-center justify-center gap-1 transition">
+        <i class="fa-solid fa-file-pdf"></i><span>PDF</span>
+      </button>
+      <button type="button" onclick="printInspection()"
+        class="px-1.5 py-2 bg-[#163A66] hover:bg-slate-700 border border-slate-400/50 text-white text-[10px] font-extrabold uppercase tracking-wider flex items-center justify-center gap-1 transition">
+        <i class="fa-solid fa-print"></i><span>Cetak</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================================
+       1. KONFIGURASI ENTITAS PERUSAHAAN & LOGO TRANSPARAN SPT GROUP
+    ============================================================================ */
+    function buildTransparentLogoSVG(accentColor, codeText, subLine1, subLine2) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 64" width="210" height="64">
+        <g fill="none" stroke="none">
+          <polygon points="8,50 26,14 44,50" fill="#0F294A"/>
+          <polygon points="24,50 40,20 56,50" fill="${accentColor}"/>
+          <polygon points="16,50 32,26 48,50" fill="#FFFFFF" opacity="0.22"/>
+          <rect x="6" y="52" width="52" height="3.5" fill="#0F294A"/>
+          <text x="66" y="31" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="25" letter-spacing="1" fill="#0F294A">${codeText}</text>
+          <text x="67" y="44" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="8.2" letter-spacing="0.4" fill="#334155">${subLine1}</text>
+          <text x="67" y="54" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="8.2" letter-spacing="0.4" fill="${accentColor}">${subLine2}</text>
+        </g>
+      </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    const LOGO_GROUP_SVG = buildTransparentLogoSVG('#D97706', 'SPT', 'SPT GROUP', 'MINING & MARINE');
+    const LOGO_GROUP_PRIMARY = 'https://drive.google.com/thumbnail?id=1_LHocTQd2GAnvY-gdH0pdiDKh7iDjzQT&sz=w400';
+    const LOGO_GROUP_FALLBACK_1 = 'https://lh3.googleusercontent.com/d/1_LHocTQd2GAnvY-gdH0pdiDKh7iDjzQT';
+    const LOGO_GROUP_FALLBACK_2 = LOGO_GROUP_SVG;
+
+    const COMPANY_CONFIG = {
+      'PT Sandai Persada Tambang': {
+        initial: 'SPT',
+        shortName: 'PT Sandai Persada Tambang (SPT)',
+        transparentSvg: buildTransparentLogoSVG('#D97706', 'SPT', 'PT SANDAI PERSADA', 'TAMBANG'),
+        logoPrimary: 'https://drive.google.com/thumbnail?id=1tXbep_7y9pM2OY31j81kcU69glyRC1rA&sz=w400',
+        logoFallback1: 'https://lh3.googleusercontent.com/d/1tXbep_7y9pM2OY31j81kcU69glyRC1rA',
+        logoFallback2: buildTransparentLogoSVG('#D97706', 'SPT', 'PT SANDAI PERSADA', 'TAMBANG')
+      },
+      'PT Labai Persada Tambang': {
+        initial: 'LPT',
+        shortName: 'PT Labai Persada Tambang (LPT)',
+        transparentSvg: buildTransparentLogoSVG('#0284C7', 'LPT', 'PT LABAI PERSADA', 'TAMBANG'),
+        logoPrimary: 'https://drive.google.com/thumbnail?id=1wBPTt9ueJomN0CXrbBxShDWq9HvEpqYS&sz=w400',
+        logoFallback1: 'https://lh3.googleusercontent.com/d/1wBPTt9ueJomN0CXrbBxShDWq9HvEpqYS',
+        logoFallback2: buildTransparentLogoSVG('#0284C7', 'LPT', 'PT LABAI PERSADA', 'TAMBANG')
+      },
+      'PT Sandai Kemakmuran Utama': {
+        initial: 'SKU',
+        shortName: 'PT Sandai Kemakmuran Utama (SKU)',
+        transparentSvg: buildTransparentLogoSVG('#059669', 'SKU', 'PT SANDAI KEMAKMURAN', 'UTAMA'),
+        logoPrimary: 'https://drive.google.com/thumbnail?id=1Djk_tlA-ORaeG16GxYxV9zVcoj-z260S&sz=w400',
+        logoFallback1: 'https://lh3.googleusercontent.com/d/1Djk_tlA-ORaeG16GxYxV9zVcoj-z260S',
+        logoFallback2: buildTransparentLogoSVG('#059669', 'SKU', 'PT SANDAI KEMAKMURAN', 'UTAMA')
+      }
+    };
+
+    /* ============================================================================
+       2. DATA CHECKLIST PRE-HAULING ROAD DAILY INSPECTION (4 KATEGORI - 18 ITEM)
+    ============================================================================ */
+    const HAULING_CATEGORIES = [
+      {
+        id: 'sec-a',
+        code: 'KATEGORI A',
+        shortTitle: 'A. Permukaan & Badan Jalan',
+        title: 'Kondisi Permukaan & Badan Jalan (Road Surface)',
+        subtitle: 'Kepadatan badan jalan, bebas amblas/lubang dalam, traksi anti-licin, pengendalian debu & kebersihan jalur',
+        items: [
+          { code: 'A.1', critical: true, text: 'Permukaan badan jalan rata, padat, bebas lubang dalam (>15 cm), amblesan (subsidence), maupun gelombang ekstrem (corrugation).' },
+          { code: 'A.2', critical: true, text: 'Jalan bebas dari lapisan lumpur licin (slippery mud) sisa hujan; pengupasan permukaan (blading) oleh Motor Grader telah selesai.' },
+          { code: 'A.3', critical: false, text: 'Pengendalian debu berjalan efektif; penyiraman Water Truck dilakukan proporsional tanpa membuat jalan licin (over-watering).' },
+          { code: 'A.4', critical: false, text: 'Badan jalan bersih dari tumpahan material ore/OB, bongkahan batu besar (boulder), maupun kayu/benda asing di jalur lintasan ban.' },
+          { code: 'A.5', critical: false, text: 'Kemiringan melintang jalan (crossfall 2%–4%) terjaga baik sehingga air permukaan langsung mengalir ke paritan tepi jalan.' }
+        ]
+      },
+      {
+        id: 'sec-b',
+        code: 'KATEGORI B',
+        shortTitle: 'B. Geometri, Bundwall & Drainase',
+        title: 'Geometri Jalan, Tanggul Pengaman (Bundwall) & Drainase',
+        subtitle: 'Tinggi tanggul tepi jurang/tebing, lebar jalur dua arah, grade tanjakan/turunan, gorong-gorong & jembatan',
+        items: [
+          { code: 'B.1', critical: true, text: 'Tanggul pengaman (safety berm / bundwall) terpasang kontinu di sisi tebing/jurang dengan tinggi minimal 3/4 diameter roda unit terbesar.' },
+          { code: 'B.2', critical: true, text: 'Integritas tanggul pengaman kokoh, tidak tergerus erosi, tidak longsor, dan tidak terputus pada titik-titik rawan.' },
+          { code: 'B.3', critical: false, text: 'Lebar badan jalan memenuhi standar lalu lintas dua arah (min. 3,5x lebar unit terbesar di jalan lurus dan 4x di tikungan).' },
+          { code: 'B.4', critical: false, text: 'Kemiringan tanjakan/turunan (grade maks. 8%–10%) dan super-elevasi tikungan dalam kondisi stabil serta aman bagi pengereman unit bermuatan.' },
+          { code: 'B.5', critical: false, text: 'Saluran drainase (parit) tepi jalan dan gorong-gorong (culvert) bersih dari sumbatan lumpur serta tidak terjadi genangan air di jalan.' },
+          { code: 'B.6', critical: true, text: 'Struktur jembatan, oprit, lantai jembatan, dan pagar pengaman (guardrail) kokoh tanpa retakan atau pergeseran struktur.' }
+        ]
+      },
+      {
+        id: 'sec-c',
+        code: 'KATEGORI C',
+        shortTitle: 'C. Rambu, Visibilitas & Lampu',
+        title: 'Rambu Lalu Lintas, Jarak Pandang & Penerangan',
+        subtitle: 'Kelengkapan rambu kecepatan/prioritas, patok KM & delineator, jarak pandang tikungan/persimpangan & tower lamp',
+        items: [
+          { code: 'C.1', critical: false, text: 'Rambu lalu lintas tambang (batas kecepatan, tikungan tajam, turunan curam, prioritas unit bermuatan) terpasang kokoh, bersih & reflektif.' },
+          { code: 'C.2', critical: false, text: 'Patok Kilometer (KM) dan patok reflektor tepi jalan (guide post / delineator) lengkap di kedua sisi jalan sebagai panduan batas jalur.' },
+          { code: 'C.3', critical: true, text: 'Jarak pandang (sight distance) di tikungan dalam dan persimpangan (intersection) bebas dari halangan tumpukan tanah, semak tinggi, atau unit parkir.' },
+          { code: 'C.4', critical: true, text: 'Lampu penerangan jalan (tower lamp / lighting plant) di persimpangan, jembatan, dan tikungan tajam menyala terang (wajib untuk shift malam/kabut).' }
+        ]
+      },
+      {
+        id: 'sec-d',
+        code: 'KATEGORI D',
+        shortTitle: 'D. Support & Komunikasi Radio',
+        title: 'Kesiapan Support Equipment & Komunikasi Radio',
+        subtitle: 'Kesiagaan Water Truck, Motor Grader, Compactor, kejelasan channel radio hauling & pengaturan lalu lintas LV',
+        items: [
+          { code: 'D.1', critical: false, text: 'Unit pemeliharaan jalan (Motor Grader, Water Truck, Compactor) dalam kondisi siap operasi dan terplot pada segmen jalan yang membutuhkan.' },
+          { code: 'D.2', critical: true, text: 'Komunikasi radio dua arah (Rig / HT pada channel khusus hauling) jernih, papan informasi channel terpasang di pintu masuk, dan bebas blank spot.' },
+          { code: 'D.3', critical: false, text: 'Pengaturan lalu lintas kendaraan ringan (LV wajib buggy whip & lampu rotator/hazard menyala) serta rambu jarak aman beriringan (min. 50 m) siap diterapkan.' }
+        ]
+      }
+    ];
+
+    const ALL_SECTION_IDS = ['sec-a', 'sec-b', 'sec-c', 'sec-d'];
+    const STORAGE_KEY = 'spt_group_pre_hauling_road_v1';
+
+    /* ============================================================================
+       3. APPLICATION STATE
+    ============================================================================ */
+    function createEmptySectionMap() {
+      return {
+        'sec-a': [],
+        'sec-b': [],
+        'sec-c': [],
+        'sec-d': []
+      };
+    }
+
+    let appState = {
+      company: 'PT Sandai Persada Tambang',
+      docNo: '',
+      meta: {},
+      responses: {},
+      customItems: createEmptySectionMap(),
+      photos: createEmptySectionMap(),
+      itemPhotos: {},
+      signatures: { 1: '', 2: '', 3: '' }
+    };
+
+    const sigPads = {};
+
+    /* ============================================================================
+       4. INITIALIZATION
+    ============================================================================ */
+    document.addEventListener('DOMContentLoaded', () => {
+      initDefaultDateTime();
+      loadDraftFromStorage();
+      renderChecklistSections();
+      applyStateToInputs();
+      updateCompanyBranding(true);
+      updateWeatherAdvisory();
+      initSignaturePads();
+      recalculateStats();
+      attachGlobalListeners();
+    });
+
+    function initDefaultDateTime() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const hh = String(now.getHours()).padStart(2, '0');
+      const min = String(now.getMinutes()).padStart(2, '0');
+
+      const dateEl = document.getElementById('meta-date');
+      const timeEl = document.getElementById('meta-time');
+      if (dateEl && !dateEl.value) dateEl.value = `${yyyy}-${mm}-${dd}`;
+      if (timeEl && !timeEl.value) timeEl.value = `${hh}:${min}`;
+    }
+
+    /* ============================================================================
+       5. COMPANY DROPDOWN, MULTI-STAGE LOGO LOADER & AUTO DOCUMENT NUMBER
+    ============================================================================ */
+    const processedLogoCache = {};
+
+    function stripBlackBackgroundFromLogo(imgEl) {
+      if (!imgEl || !imgEl.src || imgEl.src.startsWith('data:image/png') || imgEl.src.startsWith('data:image/svg+xml')) return;
+      const originalSrc = imgEl.src;
+
+      if (processedLogoCache[originalSrc]) {
+        imgEl.src = processedLogoCache[originalSrc];
+        return;
+      }
+
+      try {
+        const w = imgEl.naturalWidth;
+        const h = imgEl.naturalHeight;
+        if (!w || !h) return;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(imgEl, 0, 0, w, h);
+
+        const imgData = ctx.getImageData(0, 0, w, h);
+        const data = imgData.data;
+
+        const corners = [
+          0,
+          (w - 1) * 4,
+          ((h - 1) * w) * 4,
+          ((h - 1) * w + (w - 1)) * 4
+        ];
+        const hasBlackCorners = corners.some(idx =>
+          data[idx + 3] > 200 && data[idx] < 55 && data[idx + 1] < 55 && data[idx + 2] < 55
+        );
+
+        if (!hasBlackCorners) return;
+
+        const visited = new Uint8Array(w * h);
+        const queue = new Int32Array(w * h);
+        let head = 0;
+        let tail = 0;
+
+        const isNearBlack = (pixelIdx) => {
+          const i = pixelIdx * 4;
+          return data[i + 3] > 10 && data[i] < 60 && data[i + 1] < 60 && data[i + 2] < 60;
+        };
+
+        const enqueue = (x, y) => {
+          if (x < 0 || x >= w || y < 0 || y >= h) return;
+          const pIdx = y * w + x;
+          if (visited[pIdx]) return;
+          visited[pIdx] = 1;
+          if (isNearBlack(pIdx)) {
+            queue[tail++] = pIdx;
+          }
+        };
+
+        for (let x = 0; x < w; x++) {
+          enqueue(x, 0);
+          enqueue(x, h - 1);
+        }
+        for (let y = 0; y < h; y++) {
+          enqueue(0, y);
+          enqueue(w - 1, y);
+        }
+
+        while (head < tail) {
+          const pIdx = queue[head++];
+          const i = pIdx * 4;
+          data[i + 3] = 0;
+
+          const x = pIdx % w;
+          const y = (pIdx - x) / w;
+          enqueue(x + 1, y);
+          enqueue(x - 1, y);
+          enqueue(x, y + 1);
+          enqueue(x, y - 1);
+        }
+
+        for (let y = 1; y < h - 1; y++) {
+          for (let x = 1; x < w - 1; x++) {
+            const pIdx = y * w + x;
+            const i = pIdx * 4;
+            if (data[i + 3] > 0) {
+              const brightness = Math.max(data[i], data[i + 1], data[i + 2]);
+              if (brightness < 75) {
+                const hasTransparentNeighbor =
+                  data[(pIdx - 1) * 4 + 3] === 0 ||
+                  data[(pIdx + 1) * 4 + 3] === 0 ||
+                  data[(pIdx - w) * 4 + 3] === 0 ||
+                  data[(pIdx + w) * 4 + 3] === 0;
+                if (hasTransparentNeighbor) {
+                  data[i + 3] = Math.round((brightness / 75) * 160);
+                }
+              }
+            }
+          }
+        }
+
+        ctx.putImageData(imgData, 0, 0);
+        const transparentPng = canvas.toDataURL('image/png');
+        processedLogoCache[originalSrc] = transparentPng;
+        imgEl.src = transparentPng;
+      } catch (e) {
+        const cleanSvg = imgEl.getAttribute('data-fallback-2') || LOGO_GROUP_SVG;
+        imgEl.removeAttribute('crossorigin');
+        imgEl.src = cleanSvg;
+      }
+    }
+
+    function handleLogoError(imgEl, fallbackText) {
+      const step = parseInt(imgEl.getAttribute('data-err-step') || '0', 10);
+      const fb1 = imgEl.getAttribute('data-fallback-1');
+      const fb2 = imgEl.getAttribute('data-fallback-2') || LOGO_GROUP_SVG;
+
+      if (step === 0 && fb1 && imgEl.src !== fb1) {
+        imgEl.setAttribute('data-err-step', '1');
+        imgEl.src = fb1;
+        return;
+      }
+      if (step <= 1 && fb2 && imgEl.src !== fb2) {
+        imgEl.setAttribute('data-err-step', '2');
+        imgEl.removeAttribute('crossorigin');
+        imgEl.src = fb2;
+        return;
+      }
+
+      imgEl.style.display = 'none';
+      if (!imgEl.nextElementSibling || !imgEl.nextElementSibling.classList.contains('logo-svg-fallback')) {
+        const badge = document.createElement('span');
+        badge.className = 'logo-svg-fallback inline-flex items-center gap-1 px-2 py-1 bg-[#0F294A] text-amber-400 border border-amber-500 text-[10px] font-extrabold tracking-wider uppercase';
+        badge.textContent = fallbackText;
+        imgEl.parentNode.insertBefore(badge, imgEl.nextSibling);
+      }
+    }
+
+    function handleCompanyChange() {
+      const selectEl = document.getElementById('meta-company');
+      appState.company = selectEl.value;
+      updateCompanyBranding(true);
+      saveDraftAuto();
+      showToast(`Perusahaan diubah ke ${appState.company}`, 'info');
+    }
+
+    function updateCompanyBranding(updateDocPrefix = true) {
+      const cfg = COMPANY_CONFIG[appState.company] || COMPANY_CONFIG['PT Sandai Persada Tambang'];
+
+      document.getElementById('header-entity-badge').textContent = cfg.shortName;
+      document.getElementById('doc-initial-badge').textContent = cfg.initial;
+      document.getElementById('print-company-title').textContent = appState.company.toUpperCase();
+
+      const updateImg = (imgEl, primary, fb1, fb2) => {
+        if (!imgEl) return;
+        imgEl.style.display = '';
+        imgEl.setAttribute('data-err-step', '0');
+        const oldFb = imgEl.parentNode.querySelector('.logo-svg-fallback');
+        if (oldFb) oldFb.remove();
+        imgEl.setAttribute('data-fallback-1', fb1);
+        imgEl.setAttribute('data-fallback-2', fb2);
+        imgEl.src = primary;
+      };
+      updateImg(document.getElementById('screen-logo-group'), LOGO_GROUP_PRIMARY, LOGO_GROUP_FALLBACK_1, LOGO_GROUP_FALLBACK_2);
+      updateImg(document.getElementById('screen-logo-sub'), cfg.logoPrimary, cfg.logoFallback1, cfg.logoFallback2);
+      updateImg(document.getElementById('print-logo-group'), LOGO_GROUP_PRIMARY, LOGO_GROUP_FALLBACK_1, LOGO_GROUP_FALLBACK_2);
+      updateImg(document.getElementById('print-logo-sub'), cfg.logoPrimary, cfg.logoFallback1, cfg.logoFallback2);
+
+      const docInput = document.getElementById('meta-docno');
+      const currentVal = (docInput.value || '').trim();
+      const dateStr = (document.getElementById('meta-date').value || '').replace(/-/g, '') || getTodayCompact();
+
+      if (!currentVal) {
+        regenerateDocNumber();
+      } else if (updateDocPrefix) {
+        const parts = currentVal.split('-');
+        if (parts.length >= 4 && ['SPT', 'LPT', 'SKU'].includes(parts[0].toUpperCase())) {
+          parts[0] = cfg.initial;
+          parts[1] = 'HRD';
+          parts[2] = dateStr;
+          docInput.value = parts.join('-');
+        } else {
+          regenerateDocNumber();
+        }
+      }
+      appState.docNo = docInput.value;
+      syncDocNoPreview();
+    }
+
+    function regenerateDocNumber() {
+      const cfg = COMPANY_CONFIG[appState.company] || COMPANY_CONFIG['PT Sandai Persada Tambang'];
+      const dateStr = (document.getElementById('meta-date').value || '').replace(/-/g, '') || getTodayCompact();
+      const existingSeq = ((document.getElementById('meta-docno').value || '').split('-')[3]) || '';
+      const seq = /^\d{3}$/.test(existingSeq) ? existingSeq : '001';
+      const newDocNo = `${cfg.initial}-HRD-${dateStr}-${seq}`;
+      document.getElementById('meta-docno').value = newDocNo;
+      appState.docNo = newDocNo;
+      syncDocNoPreview();
+      saveDraftAuto();
+    }
+
+    function ensureDocNumberWithInitialAndDate() {
+      const cfg = COMPANY_CONFIG[appState.company] || COMPANY_CONFIG['PT Sandai Persada Tambang'];
+      const dateStr = (document.getElementById('meta-date').value || '').replace(/-/g, '') || getTodayCompact();
+      const docInput = document.getElementById('meta-docno');
+      const raw = (docInput.value || '').trim();
+      const parts = raw.split('-');
+      const lastPart = parts[parts.length - 1] || '';
+      const seq = /^\d{3}$/.test(lastPart) ? lastPart : '001';
+      const formattedDocNo = `${cfg.initial}-HRD-${dateStr}-${seq}`;
+
+      docInput.value = formattedDocNo;
+      appState.docNo = formattedDocNo;
+      syncDocNoPreview();
+      return formattedDocNo;
+    }
+
+    function syncDocDateFromInput() {
+      const cfg = COMPANY_CONFIG[appState.company] || COMPANY_CONFIG['PT Sandai Persada Tambang'];
+      const dateStr = (document.getElementById('meta-date').value || '').replace(/-/g, '') || getTodayCompact();
+      const docInput = document.getElementById('meta-docno');
+      const parts = (docInput.value || '').split('-');
+      if (dateStr.length === 8 && parts.length === 4) {
+        parts[0] = cfg.initial;
+        parts[1] = 'HRD';
+        parts[2] = dateStr;
+        docInput.value = parts.join('-');
+        appState.docNo = docInput.value;
+        syncDocNoPreview();
+      } else {
+        regenerateDocNumber();
+      }
+      saveDraftAuto();
+    }
+
+    function syncDocNoPreview() {
+      const val = document.getElementById('meta-docno').value || '-';
+      document.getElementById('header-docno-preview').textContent = val;
+      document.getElementById('print-docno').textContent = val;
+    }
+
+    function getTodayCompact() {
+      const d = new Date();
+      return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    /* ============================================================================
+       6. WEATHER IMPACT ADVISORY
+    ============================================================================ */
+    function updateWeatherAdvisory() {
+      const val = document.getElementById('meta-weather').value;
+      const strip = document.getElementById('weather-advisory-strip');
+      const badge = document.getElementById('weather-advisory-badge');
+      const text = document.getElementById('weather-advisory-text');
+
+      if (val.includes('Hujan Deras')) {
+        strip.className = 'mt-3 border-2 border-rose-600 bg-rose-50 px-3 py-1.5 flex items-center gap-2 text-xs text-rose-950';
+        badge.className = 'bg-rose-700 text-white text-[10px] font-extrabold uppercase px-2 py-0.5 shrink-0';
+        badge.textContent = 'STOP HAULING / LICIN';
+        text.textContent = 'Peringatan: Jalan licin & visibilitas rendah. Tunda kegiatan hauling (Standby Aman) sampai hujan reda, lumpur dikupas (blading), dan jalan lulus inspeksi ulang.';
+      } else if (val.includes('Gerimis') || val.includes('Pasca Hujan')) {
+        strip.className = 'mt-3 border-2 border-amber-500 bg-amber-50 px-3 py-1.5 flex items-center gap-2 text-xs text-amber-950';
+        badge.className = 'bg-amber-600 text-white text-[10px] font-extrabold uppercase px-2 py-0.5 shrink-0';
+        badge.textContent = 'WASPADA / RE-CHECK';
+        text.textContent = 'Pastikan unit Motor Grader telah melakukan blading pada segmen licin/berlumpur dan tidak ada genangan air sebelum unit HD melintas.';
+      } else {
+        strip.className = 'mt-3 border border-emerald-400 bg-emerald-50 px-3 py-1.5 flex items-center gap-2 text-xs text-emerald-950';
+        badge.className = 'bg-emerald-700 text-white text-[10px] font-extrabold uppercase px-2 py-0.5 shrink-0';
+        badge.textContent = 'KONDISI NORMAL';
+        text.textContent = 'Permukaan kering & traksi optimal. Pastikan jadwal penyiraman Water Truck berjalan untuk mengendalikan debu tanpa over-watering.';
+      }
+    }
+
+    /* ============================================================================
+       7. RENDER CATEGORY PILLS & CHECKLIST SECTIONS (A - D)
+    ============================================================================ */
+    function renderAreaStatusPills() {
+      const container = document.getElementById('area-status-pills');
+      if (!container) return;
+
+      container.innerHTML = HAULING_CATEGORIES.map(cat => {
+        const counts = getSectionCounts(cat.id);
+        const hasNok = counts.nok > 0;
+        const isComplete = counts.total > 0 && counts.checked === counts.total;
+
+        let borderClass = 'border-slate-300 bg-slate-50 hover:bg-slate-100';
+        let badgeClass = 'bg-slate-200 text-slate-800';
+        if (hasNok) {
+          borderClass = 'border-rose-400 bg-rose-50/70 hover:bg-rose-50';
+          badgeClass = 'bg-rose-700 text-white';
+        } else if (isComplete) {
+          borderClass = 'border-emerald-400 bg-emerald-50/70 hover:bg-emerald-50';
+          badgeClass = 'bg-emerald-700 text-white';
+        }
+
+        return `
+          <button type="button" onclick="scrollToCategory('${cat.id}')"
+            class="flex items-center justify-between px-2.5 py-2 border ${borderClass} text-left transition">
+            <span class="text-[11px] font-extrabold text-slate-800 truncate pr-1">${cat.shortTitle}</span>
+            <span class="text-[10px] font-extrabold font-mono px-1.5 py-0.5 ${badgeClass} shrink-0">
+              ${counts.checked}/${counts.total}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function scrollToCategory(sectionId) {
+      const el = document.getElementById(sectionId);
+      if (el) {
+        const y = el.getBoundingClientRect().top + window.scrollY - 90;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    }
+
+    function renderChecklistSections() {
+      const wrapper = document.getElementById('checklist-sections-wrapper');
+      wrapper.innerHTML = '';
+
+      HAULING_CATEGORIES.forEach(area => {
+        const customList = appState.customItems[area.id] || [];
+        const allItems = [...area.items, ...customList];
+
+        const sectionEl = document.createElement('section');
+        sectionEl.id = area.id;
+        sectionEl.className = 'panel-section p-0-print bg-white border-2 border-[#0F294A]';
+        sectionEl.setAttribute('data-section-key', area.id);
+
+        sectionEl.innerHTML = `
+          <!-- Section Header -->
+          <div class="bg-[#0F294A] text-white px-4 py-3 border-b-2 border-amber-500 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="bg-amber-500 text-slate-950 font-extrabold text-xs px-2.5 py-1 uppercase">${area.code}</span>
+              <div>
+                <h2 class="text-sm sm:text-base font-extrabold uppercase tracking-wide">${area.title}</h2>
+                <p class="text-[11px] text-slate-300">${area.subtitle}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 no-print">
+              <button type="button" onclick="markAllInSection('${area.id}', 'OK')" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-extrabold uppercase">
+                Semua OK
+              </button>
+              <button type="button" onclick="clearSectionStatus('${area.id}')" class="px-2.5 py-1 bg-white/15 hover:bg-white/25 text-white text-[10px] font-bold uppercase">
+                Reset
+              </button>
+              <span id="badge-${area.id}" class="bg-white/15 border border-white/25 px-2.5 py-1 text-xs font-extrabold font-mono text-amber-300">
+                0/${allItems.length}
+              </span>
+            </div>
+          </div>
+
+          <!-- Items List -->
+          <div class="checklist-items-grid divide-y divide-slate-200">
+            ${allItems.map((item, idx) => buildChecklistRowHTML(area.id, item, idx >= area.items.length)).join('')}
+          </div>
+
+          <!-- Add Custom Item + Photo Upload Footer -->
+          <div class="bg-slate-50 border-t-2 border-slate-200 p-3.5 sm:p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row gap-2 no-print">
+              <input type="text" id="custom-input-${area.id}" placeholder="Tambah parameter pemeriksaan khusus untuk ${area.title}..."
+                class="flex-1 border-2 border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-[#0F294A] outline-none" />
+              <button type="button" onclick="addCustomItem('${area.id}')"
+                class="px-3.5 py-1.5 bg-[#0F294A] hover:bg-[#163A66] text-white text-xs font-extrabold uppercase tracking-wider shrink-0">
+                <i class="fa-solid fa-plus mr-1"></i> Tambah Item
+              </button>
+            </div>
+
+            <div class="photo-block-print">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-[#0F294A]">
+                  <i class="fa-solid fa-camera text-amber-600 mr-1"></i> Dokumentasi Foto Bukti (${area.code})
+                </span>
+                <label class="no-print inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-slate-100 border-2 border-[#0F294A] text-[#0F294A] text-xs font-extrabold uppercase cursor-pointer">
+                  <i class="fa-solid fa-upload"></i> Unggah Foto
+                  <input type="file" accept="image/*" multiple class="hidden" onchange="handlePhotoUpload(event, '${area.id}')" />
+                </label>
+              </div>
+              <div id="photos-${area.id}" class="photo-grid-print grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+            </div>
+          </div>
+        `;
+
+        wrapper.appendChild(sectionEl);
+        renderPhotosForSection(area.id);
+      });
+    }
+
+    function buildChecklistRowHTML(sectionId, item, isCustom = false) {
+      const resp = appState.responses[item.code] || { status: '', note: '', pic: '' };
+      const photos = (appState.itemPhotos && appState.itemPhotos[item.code]) ? appState.itemPhotos[item.code] : [];
+      const photoCount = photos.length;
+
+      let rowBg = 'bg-white';
+      if (resp.status === 'OK') rowBg = 'bg-emerald-50/40';
+      else if (resp.status === 'NOK') rowBg = 'bg-rose-50/60';
+      else if (resp.status === 'NA') rowBg = 'bg-slate-50';
+
+      const photoBtnStyle = photoCount > 0
+        ? 'bg-[#0F294A] border-[#0F294A] text-amber-300 font-extrabold'
+        : 'bg-white border-slate-300 text-[#0F294A] hover:bg-slate-100 font-bold';
+
+      const criticalTag = item.critical
+        ? `<span class="ml-1.5 inline-block bg-rose-700 text-white text-[9px] font-extrabold uppercase px-1.5 py-0.5 tracking-wider align-middle">KRITIS</span>`
+        : '';
+
+      const itemPhotosHTML = photoCount > 0 ? `
+        <div class="item-photo-wrapper mt-2.5 sm:pl-12">
+          <div class="item-photo-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 items-start">
+            ${photos.map((photo, idx) => {
+              const displayCaption = (photo.caption && photo.caption.trim()) ? photo.caption : `Bukti ${item.code} #${idx + 1}`;
+              return `
+                <div class="photo-card-print border-2 border-slate-300 bg-white flex flex-col">
+                  <div class="no-print bg-slate-100 border-b border-slate-300 px-2 py-1 flex items-center justify-between gap-1">
+                    <span class="text-[10px] font-mono font-extrabold text-[#0F294A]">FOTO #${idx + 1}</span>
+                    <div class="flex items-center gap-1">
+                      <button type="button"
+                        onclick="openItemPhotoLightbox('${item.code}', '${photo.id}')"
+                        title="Perbesar Foto Utuh"
+                        class="bg-[#0F294A] hover:bg-[#163A66] text-white px-1.5 py-0.5 text-[10px] font-bold uppercase flex items-center gap-1">
+                        <i class="fa-solid fa-magnifying-glass-plus"></i> Perbesar
+                      </button>
+                      <button type="button"
+                        onclick="removeItemPhoto('${sectionId}', '${item.code}', '${photo.id}')"
+                        title="Hapus Foto"
+                        class="bg-rose-700 hover:bg-rose-600 text-white px-1.5 py-0.5 text-[10px] font-extrabold uppercase">
+                        <i class="fa-solid fa-trash-can"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="photo-frame-print bg-slate-900/5 border-b border-slate-200 p-1.5 flex items-center justify-center">
+                    <img src="${photo.dataUrl}"
+                      alt="Bukti ${item.code} #${idx + 1}"
+                      onclick="openItemPhotoLightbox('${item.code}', '${photo.id}')"
+                      title="Klik untuk memperbesar foto"
+                      class="w-full h-auto max-h-52 object-contain block mx-auto cursor-zoom-in" />
+                  </div>
+                  <div class="photo-caption-area p-1.5 bg-white">
+                    <input type="text"
+                      value="${escapeAttr(photo.caption)}"
+                      placeholder="Tulis keterangan & lokasi KM foto ${item.code}..."
+                      oninput="updateItemPhotoCaption('${item.code}', '${photo.id}', this.value, this)"
+                      class="photo-caption-input w-full border border-slate-300 bg-slate-50 focus:bg-white px-2 py-1 text-[11px] font-medium text-slate-900 outline-none focus:border-[#0F294A]" />
+                    <div class="pdf-caption-text">${escapeHTML(displayCaption)}</div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      return `
+        <div id="row-${item.code.replace(/\./g, '-')}" class="checklist-row ${rowBg} p-3 sm:px-4 sm:py-2.5 transition-colors">
+          <div class="row-main flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <!-- Code & Description -->
+            <div class="flex items-start gap-2.5 min-w-0 flex-1">
+              <span class="item-code-badge bg-[#0F294A] text-white text-[11px] font-extrabold font-mono w-10 h-6 flex items-center justify-center shrink-0 mt-0.5">
+                ${item.code}
+              </span>
+              <div class="item-text text-xs sm:text-sm font-medium text-slate-900 leading-snug">
+                ${escapeHTML(item.text)}${criticalTag}
+                ${isCustom ? `<button type="button" onclick="removeCustomItem('${sectionId}', '${item.code}')" class="no-print ml-2 text-[10px] font-bold text-rose-600 hover:underline">[Hapus]</button>` : ''}
+              </div>
+            </div>
+
+            <!-- Status Buttons (OK / NOK / N/A) + Per-Item Photo Button -->
+            <div class="status-group flex flex-wrap items-center gap-1.5 shrink-0 self-end sm:self-center">
+              ${buildStatusButtonHTML(sectionId, item.code, 'OK', 'OK', resp.status === 'OK', 'emerald')}
+              ${buildStatusButtonHTML(sectionId, item.code, 'NOK', 'NOK', resp.status === 'NOK', 'rose')}
+              ${buildStatusButtonHTML(sectionId, item.code, 'NA', 'N/A', resp.status === 'NA', 'slate')}
+              <label title="Sisipkan foto bukti khusus untuk poin ${item.code}"
+                class="no-print inline-flex items-center gap-1 px-2.5 py-1.5 border-2 text-xs uppercase tracking-wider cursor-pointer transition ${photoBtnStyle}">
+                <i class="fa-solid fa-camera text-[11px]"></i>
+                <span>${photoCount > 0 ? `Foto (${photoCount})` : '+ Foto'}</span>
+                <input type="file" accept="image/*" multiple class="hidden" onchange="handleItemPhotoUpload(event, '${sectionId}', '${item.code}')" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Follow-up Notes & PIC -->
+          <div class="row-notes mt-2 sm:pl-12 grid grid-cols-1 sm:grid-cols-12 gap-2">
+            <div class="sm:col-span-8">
+              <input type="text"
+                value="${escapeAttr(resp.note)}"
+                placeholder="${resp.status === 'NOK' ? 'WAJIB ISI: Lokasi KM spesifik & detail temuan...' : 'Lokasi KM / catatan temuan / tindakan perbaikan...'}"
+                oninput="updateItemField('${item.code}', 'note', this.value)"
+                class="print-hide-empty w-full border ${resp.status === 'NOK' ? 'border-rose-400' : 'border-slate-300'} bg-white px-2.5 py-1 text-xs text-slate-800 focus:border-[#0F294A] outline-none" />
+            </div>
+            <div class="sm:col-span-4">
+              <input type="text"
+                value="${escapeAttr(resp.pic)}"
+                placeholder="PIC & Target Selesai"
+                oninput="updateItemField('${item.code}', 'pic', this.value)"
+                class="print-hide-empty w-full border border-slate-300 bg-white px-2.5 py-1 text-xs text-slate-800 focus:border-[#0F294A] outline-none" />
+            </div>
+          </div>
+
+          <!-- Per-Item Photo Thumbnails -->
+          ${itemPhotosHTML}
+        </div>
+      `;
+    }
+
+    function buildStatusButtonHTML(sectionId, code, value, label, isActive, color) {
+      let activeStyle = 'bg-white border-slate-300 text-slate-600 hover:bg-slate-100';
+      if (isActive) {
+        if (color === 'emerald') activeStyle = 'bg-emerald-600 border-emerald-700 text-white font-extrabold';
+        if (color === 'rose') activeStyle = 'bg-rose-600 border-rose-700 text-white font-extrabold';
+        if (color === 'slate') activeStyle = 'bg-slate-700 border-slate-800 text-white font-extrabold';
+      }
+      return `
+        <button type="button"
+          onclick="setItemStatus('${sectionId}', '${code}', '${value}')"
+          class="status-pill px-3 py-1.5 border-2 text-xs font-bold uppercase tracking-wider transition ${activeStyle}">
+          ${label}
+        </button>
+      `;
+    }
+
+    /* ============================================================================
+       8. ITEM STATUS, CUSTOM ITEMS & GO/NO-GO COMPLIANCE CALCULATIONS
+    ============================================================================ */
+    function setItemStatus(sectionId, code, status) {
+      if (!appState.responses[code]) {
+        appState.responses[code] = { status: '', note: '', pic: '' };
+      }
+      appState.responses[code].status = (appState.responses[code].status === status) ? '' : status;
+
+      renderChecklistSections();
+      recalculateStats();
+      saveDraftAuto();
+    }
+
+    function updateItemField(code, field, value) {
+      if (!appState.responses[code]) {
+        appState.responses[code] = { status: '', note: '', pic: '' };
+      }
+      appState.responses[code][field] = value;
+      if (field === 'note' || field === 'pic') {
+        updateNokSummary();
+      }
+      saveDraftAuto();
+    }
+
+    function markAllInSection(sectionId, status) {
+      const items = getItemsForSection(sectionId);
+      items.forEach(item => {
+        if (!appState.responses[item.code]) {
+          appState.responses[item.code] = { status: '', note: '', pic: '' };
+        }
+        appState.responses[item.code].status = status;
+      });
+      renderChecklistSections();
+      recalculateStats();
+      saveDraftAuto();
+      showToast(`Seluruh item pada bagian ini ditandai ${status}`, 'success');
+    }
+
+    function markAllGlobalOK() {
+      ALL_SECTION_IDS.forEach(secId => {
+        const items = getItemsForSection(secId);
+        items.forEach(item => {
+          if (!appState.responses[item.code]) {
+            appState.responses[item.code] = { status: '', note: '', pic: '' };
+          }
+          if (!appState.responses[item.code].status) {
+            appState.responses[item.code].status = 'OK';
+          }
+        });
+      });
+      renderChecklistSections();
+      recalculateStats();
+      saveDraftAuto();
+      showToast('Seluruh item yang belum diperiksa ditandai OK.', 'success');
+    }
+
+    function clearSectionStatus(sectionId) {
+      const items = getItemsForSection(sectionId);
+      items.forEach(item => {
+        if (appState.responses[item.code]) {
+          appState.responses[item.code].status = '';
+        }
+      });
+      renderChecklistSections();
+      recalculateStats();
+      saveDraftAuto();
+    }
+
+    function addCustomItem(sectionId) {
+      const input = document.getElementById(`custom-input-${sectionId}`);
+      const text = (input.value || '').trim();
+      if (!text) {
+        showToast('Masukkan deskripsi parameter pemeriksaan terlebih dahulu.', 'warning');
+        return;
+      }
+      const area = HAULING_CATEGORIES.find(a => a.id === sectionId);
+      const prefix = area.id.split('-')[1].toUpperCase();
+      if (!appState.customItems[sectionId]) appState.customItems[sectionId] = [];
+      const nextNum = area.items.length + appState.customItems[sectionId].length + 1;
+      const code = `${prefix}.${nextNum}`;
+
+      appState.customItems[sectionId].push({ code, critical: false, text });
+      input.value = '';
+      renderChecklistSections();
+      recalculateStats();
+      saveDraftAuto();
+      showToast(`Item ${code} berhasil ditambahkan.`, 'success');
+    }
+
+    function removeCustomItem(sectionId, code) {
+      appState.customItems[sectionId] = (appState.customItems[sectionId] || []).filter(i => i.code !== code);
+      delete appState.responses[code];
+      if (appState.itemPhotos) delete appState.itemPhotos[code];
+      renderChecklistSections();
+      recalculateStats();
+      saveDraftAuto();
+    }
+
+    function getItemsForSection(sectionId) {
+      const area = HAULING_CATEGORIES.find(a => a.id === sectionId);
+      if (!area) return [];
+      return [...area.items, ...(appState.customItems[sectionId] || [])];
+    }
+
+    function getSectionCounts(sectionId) {
+      const items = getItemsForSection(sectionId);
+      let checked = 0, ok = 0, nok = 0, na = 0, criticalNok = 0;
+      items.forEach(item => {
+        const st = appState.responses[item.code]?.status || '';
+        if (st) checked++;
+        if (st === 'OK') ok++;
+        if (st === 'NOK') {
+          nok++;
+          if (item.critical) criticalNok++;
+        }
+        if (st === 'NA') na++;
+      });
+      return { total: items.length, checked, ok, nok, na, criticalNok };
+    }
+
+    function recalculateStats() {
+      let total = 0, checked = 0, ok = 0, nok = 0, na = 0, criticalNok = 0;
+
+      ALL_SECTION_IDS.forEach(secId => {
+        const c = getSectionCounts(secId);
+        total += c.total;
+        checked += c.checked;
+        ok += c.ok;
+        nok += c.nok;
+        na += c.na;
+        criticalNok += c.criticalNok;
+
+        const badge = document.getElementById(`badge-${secId}`);
+        if (badge) badge.textContent = `${c.checked}/${c.total}`;
+      });
+
+      const applicable = ok + nok;
+      const score = applicable > 0 ? Math.round((ok / applicable) * 100) : 0;
+
+      document.getElementById('stat-checked').textContent = checked;
+      document.getElementById('stat-total').textContent = total;
+      document.getElementById('stat-ok').textContent = ok;
+      document.getElementById('stat-nok').textContent = nok;
+      document.getElementById('stat-crit-tag').textContent = `(${criticalNok} Kritis)`;
+      document.getElementById('stat-na').textContent = na;
+      document.getElementById('stat-score').textContent = `${score}%`;
+
+      document.getElementById('mobile-score').textContent = `${score}%`;
+      document.getElementById('mobile-checked').textContent = checked;
+      document.getElementById('mobile-total').textContent = total;
+
+      const bar = document.getElementById('stat-progress-bar');
+      const label = document.getElementById('stat-score-label');
+      const mobileDecisionEl = document.getElementById('mobile-decision-short');
+      bar.style.width = `${score}%`;
+
+      // Determine Go / No-Go Decision
+      const overrideVal = document.getElementById('meta-decision-override')?.value || 'AUTO';
+      let decisionState = 'PENDING'; // PENDING | GO | CAUTION | NOGO
+
+      if (overrideVal !== 'AUTO') {
+        decisionState = overrideVal;
+      } else {
+        if (criticalNok > 0) {
+          decisionState = 'NOGO';
+        } else if (checked === 0) {
+          decisionState = 'PENDING';
+        } else if (nok > 0) {
+          decisionState = 'CAUTION';
+        } else if (checked < total) {
+          decisionState = 'PENDING';
+        } else {
+          decisionState = 'GO';
+        }
+      }
+
+      const banner = document.getElementById('gonogo-banner');
+      const chip = document.getElementById('gonogo-chip');
+      const title = document.getElementById('gonogo-title');
+      const desc = document.getElementById('gonogo-desc');
+
+      if (decisionState === 'NOGO') {
+        bar.className = 'h-full bg-rose-500 transition-all duration-300';
+        label.textContent = 'NO-GO / STOP';
+        label.className = 'text-[10px] font-extrabold uppercase px-1.5 py-0.5 bg-rose-600 text-white';
+        mobileDecisionEl.textContent = 'NO-GO (STOP)';
+        mobileDecisionEl.className = 'text-rose-400 font-extrabold mr-1.5';
+
+        banner.className = 'border-2 border-rose-700 bg-rose-50 p-3.5 sm:p-4 mb-4 transition-colors';
+        chip.className = 'px-2.5 py-0.5 bg-rose-700 text-white text-[11px] font-extrabold uppercase tracking-wider';
+        chip.textContent = 'STOP HAULING (NO-GO)';
+        title.className = 'text-sm sm:text-lg font-extrabold uppercase text-rose-900';
+        title.textContent = 'JALUR DILARANG OPERASI — KEGIATAN HAULING DITUNDA (NO-GO)';
+        desc.className = 'text-xs text-rose-900 font-medium';
+        desc.textContent = criticalNok > 0
+          ? `Terdeteksi ${criticalNok} temuan KRITIS pada Hauling Road. Operasi hauling DILARANG dimulai sebelum perbaikan selesai & diverifikasi ulang.`
+          : 'Keputusan pengawas: Jalur Hauling ditutup sementara (NO-GO) hingga deviasi diselesaikan.';
+      } else if (decisionState === 'CAUTION') {
+        bar.className = 'h-full bg-amber-500 transition-all duration-300';
+        label.textContent = 'BERSYARAT';
+        label.className = 'text-[10px] font-extrabold uppercase px-1.5 py-0.5 bg-amber-500 text-slate-950';
+        mobileDecisionEl.textContent = 'BERSYARAT';
+        mobileDecisionEl.className = 'text-amber-300 font-extrabold mr-1.5';
+
+        banner.className = 'border-2 border-amber-500 bg-amber-50 p-3.5 sm:p-4 mb-4 transition-colors';
+        chip.className = 'px-2.5 py-0.5 bg-amber-500 text-slate-950 text-[11px] font-extrabold uppercase tracking-wider';
+        chip.textContent = 'LAYAK BERSYARAT (CAUTION)';
+        title.className = 'text-sm sm:text-lg font-extrabold uppercase text-amber-950';
+        title.textContent = 'LAYAK HAULING BERSYARAT — PEMBATASAN KECEPATAN & PERBAIKAN PARALEL';
+        desc.className = 'text-xs text-amber-950 font-medium';
+        desc.textContent = `Terdapat ${nok} temuan non-kritis. Hauling dapat beroperasi dengan batas kecepatan maksimal 25–30 km/jam di titik temuan serta penugasan unit support.`;
+      } else if (decisionState === 'GO') {
+        bar.className = 'h-full bg-emerald-500 transition-all duration-300';
+        label.textContent = 'LAYAK (GO)';
+        label.className = 'text-[10px] font-extrabold uppercase px-1.5 py-0.5 bg-emerald-600 text-white';
+        mobileDecisionEl.textContent = 'LAYAK (GO)';
+        mobileDecisionEl.className = 'text-emerald-400 font-extrabold mr-1.5';
+
+        banner.className = 'border-2 border-emerald-700 bg-emerald-50 p-3.5 sm:p-4 mb-4 transition-colors';
+        chip.className = 'px-2.5 py-0.5 bg-emerald-700 text-white text-[11px] font-extrabold uppercase tracking-wider';
+        chip.textContent = 'LAYAK HAULING (GO)';
+        title.className = 'text-sm sm:text-lg font-extrabold uppercase text-emerald-950';
+        title.textContent = 'JALAN LAYAK OPERASI (GO) — KEGIATAN HAULING DIIZINKAN DILAKSANAKAN';
+        desc.className = 'text-xs text-emerald-900 font-medium';
+        desc.textContent = 'Seluruh parameter keselamatan Pre-Hauling Road telah memenuhi standar K3 Pertambangan. Operasi hauling dapat dilaksanakan sesuai SOP.';
+      } else {
+        bar.className = 'h-full bg-slate-500 transition-all duration-300';
+        label.textContent = 'BELUM LENGKAP';
+        label.className = 'text-[10px] font-extrabold uppercase px-1.5 py-0.5 bg-slate-700 text-slate-200';
+        mobileDecisionEl.textContent = 'BELUM LENGKAP';
+        mobileDecisionEl.className = 'text-slate-300 font-extrabold mr-1.5';
+
+        banner.className = 'border-2 border-slate-400 bg-slate-50 p-3.5 sm:p-4 mb-4 transition-colors';
+        chip.className = 'px-2.5 py-0.5 bg-slate-700 text-white text-[11px] font-extrabold uppercase tracking-wider';
+        chip.textContent = `MENUNGGU (${total - checked} ITEM TERSISA)`;
+        title.className = 'text-sm sm:text-lg font-extrabold uppercase text-[#0F294A]';
+        title.textContent = 'Lengkapi Seluruh Parameter Pemeriksaan Pre-Hauling Road';
+        desc.className = 'text-xs text-slate-700';
+        desc.textContent = 'Sistem mengevaluasi temuan kritis (tanggul/bundwall, jalan amblas/licin, jarak pandang, radio komunikasi) untuk menentukan izin operasi hauling.';
+      }
+
+      renderAreaStatusPills();
+      updateNokSummary();
+    }
+
+    function updateNokSummary() {
+      const listEl = document.getElementById('nok-summary-list');
+      const countEl = document.getElementById('nok-summary-count');
+      if (!listEl || !countEl) return;
+
+      const allItems = HAULING_CATEGORIES.flatMap(a => [...a.items, ...(appState.customItems[a.id] || [])]);
+      const nokItems = allItems.filter(item => appState.responses[item.code]?.status === 'NOK');
+      countEl.textContent = `${nokItems.length} Temuan`;
+
+      if (nokItems.length === 0) {
+        listEl.innerHTML = `<li class="text-slate-500 italic">Belum ada temuan NOK yang dicatat.</li>`;
+        return;
+      }
+
+      listEl.innerHTML = nokItems.map(item => {
+        const resp = appState.responses[item.code] || {};
+        const noteTxt = resp.note ? ` — Lokasi/Catatan: ${escapeHTML(resp.note)}` : '';
+        const picTxt = resp.pic ? ` (PIC: ${escapeHTML(resp.pic)})` : '';
+        const critLabel = item.critical ? `<span class="bg-rose-700 text-white text-[9px] font-extrabold px-1 mr-1">KRITIS</span>` : '';
+        return `
+          <li class="border-l-4 border-rose-600 pl-2 py-0.5 bg-white">
+            ${critLabel}<strong class="font-mono text-rose-700">[${item.code}]</strong> ${escapeHTML(item.text)}<span class="font-semibold text-slate-900">${noteTxt}${picTxt}</span>
+          </li>
+        `;
+      }).join('');
+    }
+
+    /* ============================================================================
+       9. PHOTO UPLOAD & COMPRESSION (PER-ITEM & PER-SECTION, UTUH TANPA TERPOTONG)
+    ============================================================================ */
+    function handleItemPhotoUpload(event, sectionId, itemCode) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+
+      if (!appState.itemPhotos) appState.itemPhotos = {};
+      if (!appState.itemPhotos[itemCode]) appState.itemPhotos[itemCode] = [];
+
+      let processedCount = 0;
+      files.forEach((file) => {
+        compressImage(file, 760, 0.72, (dataUrl) => {
+          const seqNum = appState.itemPhotos[itemCode].length + 1;
+          appState.itemPhotos[itemCode].push({
+            id: Date.now() + Math.random().toString(36).slice(2, 6),
+            dataUrl,
+            caption: `Bukti ${itemCode} #${seqNum}`
+          });
+          processedCount++;
+          if (processedCount === files.length) {
+            renderChecklistSections();
+            saveDraftAuto();
+            showToast(`${files.length} foto disisipkan ke poin ${itemCode}.`, 'success');
+          }
+        });
+      });
+      event.target.value = '';
+    }
+
+    function updateItemPhotoCaption(itemCode, photoId, caption, inputEl) {
+      const list = (appState.itemPhotos && appState.itemPhotos[itemCode]) || [];
+      const target = list.find(p => p.id === photoId);
+      if (target) {
+        target.caption = caption;
+        if (inputEl && inputEl.nextElementSibling) {
+          inputEl.nextElementSibling.textContent = caption.trim() || `Bukti ${itemCode}`;
+        }
+        saveDraftAuto();
+      }
+    }
+
+    function removeItemPhoto(sectionId, itemCode, photoId) {
+      if (!appState.itemPhotos || !appState.itemPhotos[itemCode]) return;
+      appState.itemPhotos[itemCode] = appState.itemPhotos[itemCode].filter(p => p.id !== photoId);
+      if (appState.itemPhotos[itemCode].length === 0) {
+        delete appState.itemPhotos[itemCode];
+      }
+      renderChecklistSections();
+      saveDraftAuto();
+    }
+
+    function openItemPhotoLightbox(itemCode, photoId) {
+      const list = (appState.itemPhotos && appState.itemPhotos[itemCode]) || [];
+      const photo = list.find(p => p.id === photoId);
+      if (!photo) return;
+
+      document.getElementById('lightbox-code-badge').textContent = itemCode;
+      document.getElementById('lightbox-caption-title').textContent = photo.caption || `Foto Bukti ${itemCode}`;
+      document.getElementById('lightbox-img').src = photo.dataUrl;
+      document.getElementById('photo-lightbox-modal').classList.remove('hidden');
+    }
+
+    function openSectionPhotoLightbox(sectionId, photoId) {
+      const list = (appState.photos && appState.photos[sectionId]) || [];
+      const photo = list.find(p => p.id === photoId);
+      if (!photo) return;
+
+      const secLabel = sectionId.replace('sec-', 'KATEGORI ').toUpperCase();
+      document.getElementById('lightbox-code-badge').textContent = secLabel;
+      document.getElementById('lightbox-caption-title').textContent = photo.caption || `Dokumentasi ${secLabel}`;
+      document.getElementById('lightbox-img').src = photo.dataUrl;
+      document.getElementById('photo-lightbox-modal').classList.remove('hidden');
+    }
+
+    function closePhotoLightbox() {
+      document.getElementById('photo-lightbox-modal').classList.add('hidden');
+      document.getElementById('lightbox-img').src = '';
+    }
+
+    function handlePhotoUpload(event, sectionId) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+
+      files.forEach(file => {
+        compressImage(file, 850, 0.72, (dataUrl) => {
+          if (!appState.photos[sectionId]) appState.photos[sectionId] = [];
+          appState.photos[sectionId].push({
+            id: Date.now() + Math.random().toString(36).slice(2, 6),
+            dataUrl,
+            caption: file.name.replace(/\.[^/.]+$/, '')
+          });
+          renderPhotosForSection(sectionId);
+          saveDraftAuto();
+        });
+      });
+      event.target.value = '';
+    }
+
+    function compressImage(file, maxWidth, quality, callback) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onerror = () => {
+          showToast('Berkas gambar tidak valid atau rusak.', 'error');
+        };
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          let w = img.width;
+          let h = img.height;
+          if (w > maxWidth) {
+            h = Math.round((h * maxWidth) / w);
+            w = maxWidth;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          callback(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderPhotosForSection(sectionId) {
+      const grid = document.getElementById(`photos-${sectionId}`);
+      if (!grid) return;
+      const list = appState.photos[sectionId] || [];
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-[11px] text-slate-400 italic py-1 no-print">Belum ada foto bukti diunggah untuk kategori ini.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((photo, idx) => {
+        const displayCaption = (photo.caption && photo.caption.trim()) ? photo.caption : `Dokumentasi #${idx + 1}`;
+        return `
+          <div class="photo-card-print border-2 border-slate-300 bg-white flex flex-col">
+            <div class="no-print bg-slate-100 border-b border-slate-300 px-2 py-1 flex items-center justify-between gap-1">
+              <span class="text-[10px] font-mono font-extrabold text-[#0F294A]">DOK #${idx + 1}</span>
+              <div class="flex items-center gap-1">
+                <button type="button"
+                  onclick="openSectionPhotoLightbox('${sectionId}', '${photo.id}')"
+                  title="Perbesar Foto Utuh"
+                  class="bg-[#0F294A] hover:bg-[#163A66] text-white px-1.5 py-0.5 text-[10px] font-bold uppercase flex items-center gap-1">
+                  <i class="fa-solid fa-magnifying-glass-plus"></i> Perbesar
+                </button>
+                <button type="button"
+                  onclick="removePhoto('${sectionId}', '${photo.id}')"
+                  title="Hapus Foto"
+                  class="bg-rose-700 hover:bg-rose-600 text-white px-1.5 py-0.5 text-[10px] font-extrabold uppercase">
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              </div>
+            </div>
+            <div class="photo-frame-print bg-slate-900/5 border-b border-slate-200 p-1.5 flex items-center justify-center">
+              <img src="${photo.dataUrl}"
+                alt="Foto ${idx + 1}"
+                onclick="openSectionPhotoLightbox('${sectionId}', '${photo.id}')"
+                title="Klik untuk memperbesar foto"
+                class="w-full h-auto max-h-56 object-contain block mx-auto cursor-zoom-in" />
+            </div>
+            <div class="photo-caption-area p-1.5 bg-white">
+              <input type="text"
+                value="${escapeAttr(photo.caption)}"
+                placeholder="Tulis keterangan & lokasi KM foto..."
+                oninput="updatePhotoCaption('${sectionId}', '${photo.id}', this.value, this)"
+                class="photo-caption-input w-full border border-slate-300 bg-slate-50 focus:bg-white px-2 py-1 text-[11px] font-medium text-slate-900 outline-none focus:border-[#0F294A]" />
+              <div class="pdf-caption-text">${escapeHTML(displayCaption)}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updatePhotoCaption(sectionId, photoId, caption, inputEl) {
+      const target = (appState.photos[sectionId] || []).find(p => p.id === photoId);
+      if (target) {
+        target.caption = caption;
+        if (inputEl && inputEl.nextElementSibling) {
+          inputEl.nextElementSibling.textContent = caption.trim() || 'Dokumentasi Foto';
+        }
+        saveDraftAuto();
+      }
+    }
+
+    function removePhoto(sectionId, photoId) {
+      appState.photos[sectionId] = (appState.photos[sectionId] || []).filter(p => p.id !== photoId);
+      renderPhotosForSection(sectionId);
+      saveDraftAuto();
+    }
+
+    /* ============================================================================
+       10. DIGITAL SIGNATURE PADS (3 SIGNERS)
+    ============================================================================ */
+    function initSignaturePads() {
+      [1, 2, 3].forEach(num => {
+        const canvas = document.getElementById(`sig-canvas-${num}`);
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        let drawing = false;
+
+        const resizeCanvas = () => {
+          const savedData = appState.signatures[num];
+          const rect = canvas.getBoundingClientRect();
+          if (rect.width > 0) {
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+            ctx.strokeStyle = '#0F294A';
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            if (savedData) {
+              const img = new Image();
+              img.onload = () => ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              img.src = savedData;
+            }
+          }
+        };
+
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const getPos = (e) => {
+          const rect = canvas.getBoundingClientRect();
+          const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+          const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+          return { x: clientX - rect.left, y: clientY - rect.top };
+        };
+
+        const startDraw = (e) => {
+          drawing = true;
+          const pos = getPos(e);
+          ctx.beginPath();
+          ctx.moveTo(pos.x, pos.y);
+        };
+
+        const moveDraw = (e) => {
+          if (!drawing) return;
+          if (e.cancelable) e.preventDefault();
+          const pos = getPos(e);
+          ctx.lineTo(pos.x, pos.y);
+          ctx.stroke();
+        };
+
+        const endDraw = () => {
+          if (!drawing) return;
+          drawing = false;
+          appState.signatures[num] = canvas.toDataURL('image/png');
+          saveDraftAuto();
+        };
+
+        canvas.addEventListener('mousedown', startDraw);
+        canvas.addEventListener('mousemove', moveDraw);
+        window.addEventListener('mouseup', endDraw);
+
+        canvas.addEventListener('touchstart', startDraw, { passive: true });
+        canvas.addEventListener('touchmove', moveDraw, { passive: false });
+        canvas.addEventListener('touchend', endDraw);
+
+        sigPads[num] = { canvas, ctx };
+      });
+    }
+
+    function clearSignature(num) {
+      const pad = sigPads[num];
+      if (pad) {
+        pad.ctx.clearRect(0, 0, pad.canvas.width, pad.canvas.height);
+        appState.signatures[num] = '';
+        saveDraftAuto();
+      }
+    }
+
+    /* ============================================================================
+       11. LOCALSTORAGE PERSISTENCE & EXPORT (DIRECT PDF / PRINT A4 / CSV)
+    ============================================================================ */
+    function attachGlobalListeners() {
+      window.addEventListener('beforeprint', () => {
+        ensureDocNumberWithInitialAndDate();
+        collectFormInputsToState();
+        const now = new Date();
+        document.getElementById('print-timestamp').textContent = now.toLocaleString('id-ID', {
+          dateStyle: 'medium',
+          timeStyle: 'short'
+        });
+        document.getElementById('print-docno').textContent = appState.docNo || '-';
+        document.getElementById('print-company-title').textContent = (appState.company || '').toUpperCase();
+      });
+
+      document.querySelectorAll('.meta-field').forEach(el => {
+        el.addEventListener('input', () => {
+          syncDocNoPreview();
+          saveDraftAuto();
+        });
+        el.addEventListener('change', () => {
+          syncDocNoPreview();
+          saveDraftAuto();
+        });
+      });
+    }
+
+    function collectFormInputsToState() {
+      appState.company = document.getElementById('meta-company').value;
+      appState.docNo = document.getElementById('meta-docno').value;
+
+      document.querySelectorAll('.meta-field').forEach(el => {
+        if (el.type === 'checkbox') {
+          appState.meta[el.id] = el.checked;
+        } else {
+          appState.meta[el.id] = el.value;
+        }
+      });
+    }
+
+    function applyStateToInputs() {
+      if (appState.company) {
+        document.getElementById('meta-company').value = appState.company;
+      }
+      if (appState.docNo) {
+        document.getElementById('meta-docno').value = appState.docNo;
+      }
+
+      Object.entries(appState.meta || {}).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (el.type === 'checkbox') el.checked = Boolean(val);
+        else if (val !== undefined && val !== '') el.value = val;
+      });
+    }
+
+    function saveDraftAuto() {
+      try {
+        collectFormInputsToState();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        const statusText = document.getElementById('save-status-text');
+        if (statusText) {
+          const now = new Date();
+          statusText.textContent = `Tersimpan ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        }
+      } catch (err) {
+        console.warn('Storage quota exceeded:', err);
+        showToast('Kapasitas penyimpanan lokal penuh. Kurangi jumlah foto atau segera ekspor PDF.', 'warning');
+      }
+    }
+
+    function saveDraftManual() {
+      saveDraftAuto();
+      showToast('Draf Inspeksi Harian Hauling Road berhasil disimpan.', 'success');
+    }
+
+    function loadDraftFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = {
+            ...appState,
+            ...parsed,
+            customItems: { ...createEmptySectionMap(), ...(parsed.customItems || {}) },
+            photos: { ...createEmptySectionMap(), ...(parsed.photos || {}) },
+            itemPhotos: parsed.itemPhotos || {}
+          };
+        }
+      } catch (err) {
+        console.warn('Failed to parse saved draft:', err);
+      }
+    }
+
+    /* Direct PDF Generator for Android APK / WebView & Mobile */
+    async function exportDirectPDF() {
+      const docNo = ensureDocNumberWithInitialAndDate();
+      collectFormInputsToState();
+      saveDraftAuto();
+
+      const now = new Date();
+      document.getElementById('print-timestamp').textContent = now.toLocaleString('id-ID', {
+        dateStyle: 'medium',
+        timeStyle: 'short'
+      });
+      document.getElementById('print-docno').textContent = docNo;
+      document.getElementById('print-company-title').textContent = (appState.company || '').toUpperCase();
+
+      if (typeof html2pdf === 'undefined') {
+        printInspection();
+        return;
+      }
+
+      const overlay = document.getElementById('pdf-loading-overlay');
+      const subText = document.getElementById('pdf-loading-sub');
+      subText.textContent = `Menyusun ${docNo}.pdf (Format Resmi A4)...`;
+      overlay.classList.remove('hidden');
+
+      const tempSigImages = [];
+      [1, 2, 3].forEach(num => {
+        const canvas = document.getElementById(`sig-canvas-${num}`);
+        const dataUrl = appState.signatures[num];
+        if (canvas && dataUrl) {
+          const img = document.createElement('img');
+          img.src = dataUrl;
+          img.className = 'w-full h-12 object-contain border border-slate-300 mb-1 bg-white';
+          canvas.style.display = 'none';
+          canvas.parentNode.insertBefore(img, canvas);
+          tempSigImages.push({ canvas, img });
+        }
+      });
+
+      document.body.classList.add('pdf-export-mode');
+      window.scrollTo(0, 0);
+
+      await new Promise(resolve => setTimeout(resolve, 250));
+
+      const element = document.getElementById('main-container');
+      const filename = `${docNo}.pdf`;
+
+      const opt = {
+        margin: [6, 6, 6, 6],
+        filename: filename,
+        image: { type: 'jpeg', quality: 0.92 },
+        html2canvas: {
+          scale: 2,
+          useCORS: true,
+          allowTaint: false,
+          logging: false,
+          x: 0,
+          y: 0,
+          scrollX: 0,
+          scrollY: 0,
+          width: 748,
+          windowWidth: 748
+        },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        pagebreak: {
+          mode: ['css', 'legacy'],
+          avoid: ['.checklist-row', '.signature-grid-print', '.photo-card-print']
+        }
+      };
+
+      try {
+        const pdfWorker = html2pdf().set(opt).from(element);
+        const pdfBlob = await pdfWorker.outputPdf('blob');
+        let shared = false;
+
+        if (navigator.canShare && navigator.share) {
+          try {
+            const fileObj = new File([pdfBlob], filename, { type: 'application/pdf' });
+            if (navigator.canShare({ files: [fileObj] })) {
+              await navigator.share({
+                files: [fileObj],
+                title: filename,
+                text: `Laporan Inspeksi Harian Hauling Road ${docNo}`
+              });
+              shared = true;
+            }
+          } catch (shareErr) {
+            if (shareErr && shareErr.name === 'AbortError') {
+              shared = true;
+            }
+          }
+        }
+
+        if (!shared) {
+          const blobUrl = URL.createObjectURL(pdfBlob);
+          const a = document.createElement('a');
+          a.href = blobUrl;
+          a.download = filename;
+          a.rel = 'noopener';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 15000);
+        }
+
+        showToast(`PDF ${filename} berhasil diproses.`, 'success');
+      } catch (err) {
+        console.error('PDF generation error:', err);
+        showToast('Membuka dialog cetak alternatif...', 'warning');
+        printInspection();
+      } finally {
+        tempSigImages.forEach(({ canvas, img }) => {
+          img.remove();
+          canvas.style.display = '';
+        });
+        document.body.classList.remove('pdf-export-mode');
+        overlay.classList.add('hidden');
+      }
+    }
+
+    function printInspection() {
+      ensureDocNumberWithInitialAndDate();
+      collectFormInputsToState();
+      saveDraftAuto();
+
+      const now = new Date();
+      document.getElementById('print-timestamp').textContent = now.toLocaleString('id-ID', {
+        dateStyle: 'medium',
+        timeStyle: 'short'
+      });
+      document.getElementById('print-docno').textContent = appState.docNo || '-';
+      document.getElementById('print-company-title').textContent = (appState.company || '').toUpperCase();
+
+      const originalTitle = document.title;
+      document.title = `${appState.docNo} - INSPEKSI HARIAN HAULING ROAD`;
+
+      window.print();
+      setTimeout(() => {
+        document.title = originalTitle;
+      }, 500);
+    }
+
+    function exportCSV() {
+      ensureDocNumberWithInitialAndDate();
+      collectFormInputsToState();
+      const rows = [
+        ['Perusahaan', 'No Dokumen', 'Tanggal', 'Jam', 'Shift', 'Cuaca', 'Segmen Hauling Road (KM)', 'Inspektur K3', 'Pengawas Hauling', 'Status Keputusan', 'Kategori', 'Kode Item', 'Kritis', 'Parameter Pemeriksaan', 'Status', 'Lokasi KM / Catatan Temuan', 'PIC & Target', 'Jumlah Foto Bukti']
+      ];
+
+      const decisionText = document.getElementById('gonogo-chip')?.textContent || '-';
+
+      HAULING_CATEGORIES.forEach(area => {
+        const items = [...area.items, ...(appState.customItems[area.id] || [])];
+        items.forEach(item => {
+          const r = appState.responses[item.code] || {};
+          const pCount = (appState.itemPhotos?.[item.code] || []).length;
+          rows.push([
+            appState.company,
+            appState.docNo,
+            appState.meta['meta-date'] || '',
+            appState.meta['meta-time'] || '',
+            appState.meta['meta-shift'] || '',
+            appState.meta['meta-weather'] || '',
+            appState.meta['meta-site'] || '',
+            appState.meta['meta-inspector'] || '',
+            appState.meta['meta-role'] || '',
+            decisionText,
+            area.title,
+            item.code,
+            item.critical ? 'KRITIS' : 'NORMAL',
+            item.text,
+            r.status || 'BELUM DIPERIKSA',
+            r.note || '',
+            r.pic || '',
+            pCount
+          ]);
+        });
+      });
+
+      const csvContent = rows.map(row =>
+        row.map(val => `"${String(val).replace(/"/g, '""')}"`).join(',')
+      ).join('\n');
+
+      downloadBlob('\uFEFF' + csvContent, `${appState.docNo || 'FORM-HAULING-ROAD'}.csv`, 'text/csv;charset=utf-8;');
+      showToast('File CSV Inspeksi Hauling Road berhasil diunduh.', 'success');
+    }
+
+    function downloadBlob(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function confirmReset() {
+      showConfirmModal(
+        'Reset Seluruh Form Inspeksi Hauling Road',
+        'Semua isian checklist, identitas segmen jalan, foto bukti, dan tanda tangan pada draf saat ini akan dihapus. Lanjutkan?',
+        () => {
+          localStorage.removeItem(STORAGE_KEY);
+          location.reload();
+        }
+      );
+    }
+
+    /* ============================================================================
+       12. CUSTOM UI FEEDBACK (TOAST & CONFIRMATION MODAL)
+    ============================================================================ */
+    function showToast(message, type = 'info') {
+      let container = document.getElementById('toast-container');
+      if (!container) {
+        container = document.createElement('div');
+        container.id = 'toast-container';
+        container.className = 'fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-3 sm:px-0 pointer-events-none no-print';
+        document.body.appendChild(container);
+      }
+
+      const colors = {
+        info: 'bg-[#0F294A] border-amber-500 text-white',
+        success: 'bg-emerald-800 border-emerald-400 text-white',
+        warning: 'bg-amber-600 border-slate-900 text-white',
+        error: 'bg-rose-800 border-rose-400 text-white'
+      };
+
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto border-l-4 px-4 py-3 shadow-lg text-xs font-bold flex items-center justify-between gap-3 ${colors[type] || colors.info}`;
+      toast.innerHTML = `
+        <span>${escapeHTML(message)}</span>
+        <button type="button" class="text-white/80 hover:text-white font-extrabold text-sm">&times;</button>
+      `;
+      toast.querySelector('button').onclick = () => toast.remove();
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        if (toast.parentNode) toast.remove();
+      }, 3500);
+    }
+
+    function showConfirmModal(title, message, onConfirm) {
+      const modal = document.getElementById('confirm-modal');
+      document.getElementById('confirm-modal-title').textContent = title;
+      document.getElementById('confirm-modal-message').textContent = message;
+      modal.classList.remove('hidden');
+
+      const cancelBtn = document.getElementById('confirm-cancel-btn');
+      const okBtn = document.getElementById('confirm-ok-btn');
+
+      const cleanup = () => modal.classList.add('hidden');
+      cancelBtn.onclick = cleanup;
+      okBtn.onclick = () => {
+        cleanup();
+        onConfirm();
+      };
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return String(str || '').replace(/"/g, '&quot;');
+    }
+
+    /* ============================================================================
+       13. COPY LAPORAN TERSTRUKTUR KE WHATSAPP & DIRECT SHARE
+    ============================================================================ */
+    function buildWhatsAppReportText() {
+      ensureDocNumberWithInitialAndDate();
+      collectFormInputsToState();
+
+      const company = appState.company || 'PT Sandai Persada Tambang';
+      const docNo = appState.docNo || '-';
+      const dateVal = appState.meta['meta-date'] || '-';
+      const timeVal = appState.meta['meta-time'] || '-';
+      const shiftVal = appState.meta['meta-shift'] || '-';
+      const weatherVal = appState.meta['meta-weather'] || '-';
+      const segmentVal = (appState.meta['meta-site'] || '').trim() || '(Belum diisi)';
+      const inspectorVal = (appState.meta['meta-inspector'] || '').trim() || '-';
+      const supervisorVal = (appState.meta['meta-role'] || '').trim() || '-';
+      const swaActive = Boolean(appState.meta['meta-swa']);
+      const generalNotes = (appState.meta['meta-critical-notes'] || '').trim();
+
+      const decisionChip = document.getElementById('gonogo-chip')?.textContent?.trim() || 'BELUM DINILAI';
+      const decisionTitle = document.getElementById('gonogo-title')?.textContent?.trim() || '-';
+      const checkedCount = document.getElementById('stat-checked')?.textContent || '0';
+      const totalCount = document.getElementById('stat-total')?.textContent || '18';
+      const okCount = document.getElementById('stat-ok')?.textContent || '0';
+      const nokCount = document.getElementById('stat-nok')?.textContent || '0';
+      const naCount = document.getElementById('stat-na')?.textContent || '0';
+      const scoreVal = document.getElementById('stat-score')?.textContent || '0%';
+
+      const allItems = HAULING_CATEGORIES.flatMap(cat => [...cat.items, ...(appState.customItems[cat.id] || [])]);
+      const nokItems = allItems.filter(item => appState.responses[item.code]?.status === 'NOK');
+
+      const lines = [
+        `*LAPORAN INSPEKSI HARIAN HAULING ROAD (PRE-HAULING)*`,
+        `*SPT GROUP — HSE / K3LH & OPERASIONAL*`,
+        `========================================`,
+        `*Perusahaan:* ${company}`,
+        `*No. Dokumen:* \`${docNo}\``,
+        `*Tanggal / Jam:* ${dateVal} | ${timeVal} WIB`,
+        `*Shift Kerja:* ${shiftVal}`,
+        `*Cuaca & Jalan:* ${weatherVal}`,
+        `*Segmen Jalan:* ${segmentVal}`,
+        `*Inspektur K3:* ${inspectorVal}`,
+        `*Pengawas Hauling:* ${supervisorVal}`,
+        `----------------------------------------`,
+        `*KEPUTUSAN HAULING:* *${decisionChip}*`,
+        `_${decisionTitle}_`
+      ];
+
+      if (swaActive) {
+        lines.push(`*STATUS SWA:* *STOP WORK AUTHORITY (SWA) DITERAPKAN!*`);
+      }
+
+      lines.push(
+        `----------------------------------------`,
+        `*RINGKASAN HASIL PEMERIKSAAN:*`,
+        `• Total Diperiksa: ${checkedCount}/${totalCount} item`,
+        `• Sesuai (OK): ${okCount} | Temuan (NOK): ${nokCount} | N/A: ${naCount}`,
+        `• Skor Kepatuhan K3: *${scoreVal}*`,
+        `----------------------------------------`,
+        `*DAFTAR TEMUAN KETIDAKSESUAIAN (NOK):*`
+      );
+
+      if (nokItems.length === 0) {
+        lines.push(`_Nihil temuan ketidaksesuaian (All Clear)._`);
+      } else {
+        nokItems.forEach((item, idx) => {
+          const resp = appState.responses[item.code] || {};
+          const critBadge = item.critical ? ' *[KRITIS]*' : '';
+          const noteStr = (resp.note || '').trim() ? `\n   Catatan/KM: ${resp.note.trim()}` : '';
+          const picStr = (resp.pic || '').trim() ? `\n   PIC/Target: ${resp.pic.trim()}` : '';
+          lines.push(`${idx + 1}. *[${item.code}]*${critBadge} ${item.text}${noteStr}${picStr}`);
+        });
+      }
+
+      if (generalNotes) {
+        lines.push(
+          `----------------------------------------`,
+          `*INSTRUKSI PERBAIKAN / SUPPORT:*`,
+          generalNotes
+        );
+      }
+
+      const sig1 = (appState.meta['sig-name-1'] || inspectorVal).trim();
+      const sig2 = (appState.meta['sig-name-2'] || supervisorVal).trim();
+      const sig3 = (appState.meta['sig-name-3'] || '').trim();
+
+      lines.push(
+        `----------------------------------------`,
+        `*PENGESAHAN:*`,
+        `• Inspektur K3: ${sig1 || '-'}`,
+        `• Pengawas Hauling: ${sig2 || '-'}`,
+        `• KTT / PJO: ${sig3 || '-'}`,
+        `========================================`,
+        `_Dikirim via Sistem Inspeksi Hauling Road SPT Group_`
+      );
+
+      return lines.join('\n');
+    }
+
+    function fallbackCopyText(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.top = '-9999px';
+      textarea.style.left = '-9999px';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(textarea);
+      return ok;
+    }
+
+    async function copyReportToWhatsApp() {
+      const reportText = buildWhatsAppReportText();
+      let copied = false;
+
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(reportText);
+          copied = true;
+        } catch (err) {
+          copied = fallbackCopyText(reportText);
+        }
+      } else {
+        copied = fallbackCopyText(reportText);
+      }
+
+      if (copied) {
+        showWhatsAppCopiedToast(reportText);
+      } else {
+        showToast('Gagal menyalin otomatis. Silakan salin manual.', 'error');
+      }
+    }
+
+    function showWhatsAppCopiedToast(reportText) {
+      let container = document.getElementById('toast-container');
+      if (!container) {
+        container = document.createElement('div');
+        container.id = 'toast-container';
+        container.className = 'fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-3 sm:px-0 pointer-events-none no-print';
+        document.body.appendChild(container);
+      }
+
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(reportText)}`;
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto border-l-4 border-[#25D366] bg-[#0F294A] text-white px-4 py-3 shadow-2xl text-xs space-y-2';
+      toast.innerHTML = `
+        <div class="flex items-start justify-between gap-2">
+          <div class="font-bold flex items-center gap-2">
+            <i class="fa-brands fa-whatsapp text-[#25D366] text-base shrink-0"></i>
+            <span>Laporan berhasil disalin! Siap ditempel (Paste) ke WhatsApp.</span>
+          </div>
+          <button type="button" class="text-white/70 hover:text-white font-extrabold text-sm leading-none">&times;</button>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-1 border-t border-white/15">
+          <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
+            class="px-2.5 py-1 bg-[#25D366] hover:bg-[#1EBE5D] text-slate-950 font-extrabold uppercase text-[10px] tracking-wider inline-flex items-center gap-1">
+            <i class="fa-brands fa-whatsapp"></i> Buka WhatsApp
+          </a>
+        </div>
+      `;
+      toast.querySelector('button').onclick = () => toast.remove();
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        if (toast.parentNode) toast.remove();
+      }, 6000);
+    }
+  </script>
+</body>
+</html>
